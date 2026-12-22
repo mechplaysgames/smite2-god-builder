@@ -5,6 +5,7 @@ Builds for all 98 Smite 2 gods in every role they're played in, as a Linux app t
 ![The app showing a build for Zeus](screenshot.jpg)
 
 - Starter, relic and six items in buy order, with win rates from ranked Conquest at Obsidian rank and above
+- Which ability to level first, second and last (an estimate, since no public leveling stats were found)
 - Your match: pick the enemy team and the build changes to answer it, with the reason for each change
 - Why each god struggles or does well in each matchup
 
@@ -18,13 +19,13 @@ For 64-bit Intel and AMD PCs. The app checks this repository for new builds and 
 
 ## Making an update
 
-Edit `builder/tools/page.html` or refresh the data (see `builder/tools/README.md`), then:
+Fresh stats come once a week. To do it by hand:
 
 ```
-python3 builder/tools/pack.py builder
-python3 builder/linux/site.py builder <fonts dir> /tmp/site 1.2.0 "What's new, in a few words"
-python3 builder/linux/publish.py /tmp/site .
+python3 -I builder/tools/refresh.py builder . /tmp/work
 ```
+
+That downloads the stats, rebuilds the page and writes the next update. For a change to the page itself, edit `builder/tools/page.html` first and set `VERSION` and `NOTES`. More in `builder/tools/README.md`.
 
 Commit and push `update/`. Apps pick it up by themselves. Changes to `main.js`, `preload.js` or `update.js` need a new AppImage: raise the version in `package.json`, run `builder/linux/build.sh <work dir>` (it also downloads the fonts), and attach the file to a release.
 

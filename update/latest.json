@@ -1,8 +1,498 @@
 {
- "version": "1.1.0",
- "notes": "First",
+ "version": "1.2.0",
+ "notes": "Better buy order, ability order for every god, fresh stats",
  "minApp": "1.1.0",
  "files": [
+  {
+   "path": "ab/achilles.webp",
+   "sha256": "c945e40acb4346a38b719cdcb621ed2ae3ea2fb30d9b01207ce8832723abd7db",
+   "size": 11206
+  },
+  {
+   "path": "ab/agni.webp",
+   "sha256": "ae6c87c67e75192dd5ad0726c0871b30c440c683dec555ef109c0465eea6d41d",
+   "size": 10652
+  },
+  {
+   "path": "ab/ah-puch.webp",
+   "sha256": "98766a24a8260eccd19cdaefd431ccc95c7118cf79a4510890bb27b514bf933b",
+   "size": 11402
+  },
+  {
+   "path": "ab/aladdin.webp",
+   "sha256": "ad5112697ad34519790e52cf63ff8348473d6cc0533da6827d223c08d7b64409",
+   "size": 11178
+  },
+  {
+   "path": "ab/amaterasu.webp",
+   "sha256": "b3b806598b57246b51df6894d59a7885f7bfae504e7b9fa9957a77d2e11944a2",
+   "size": 11710
+  },
+  {
+   "path": "ab/anhur.webp",
+   "sha256": "70641fc85df540d678f1fddac1a7e956bdc391d1a9f22ae0f91a0adee9c6a9e1",
+   "size": 12204
+  },
+  {
+   "path": "ab/anubis.webp",
+   "sha256": "30d7b87b889e12c8d08aed5b7187ebf829b85d5e44857f4e2484b92311fb86d5",
+   "size": 12070
+  },
+  {
+   "path": "ab/aphrodite.webp",
+   "sha256": "5595ab68a206303ff38db981e79fb42ed1f75c64cab9de8c22ee9b31615f5242",
+   "size": 10056
+  },
+  {
+   "path": "ab/apollo.webp",
+   "sha256": "33e61c06421a67b0d2e2e4083e3f6b149d99616e085e13635a37aa9d8bdcbccb",
+   "size": 12176
+  },
+  {
+   "path": "ab/ares.webp",
+   "sha256": "cf16e23d9281777002abdba56daf793ad17859200ec47670beec9c2d6dd674a6",
+   "size": 13128
+  },
+  {
+   "path": "ab/artemis.webp",
+   "sha256": "09c090c9b7bb03ee7001f7509a79d3988b4c994a956f163bfc5bfdcc9f646f8b",
+   "size": 10484
+  },
+  {
+   "path": "ab/artio.webp",
+   "sha256": "80fd7810a3d05cf8242a58c23f7a8cbb86cf1a72bef57d831f7e1bea35ba1abe",
+   "size": 10996
+  },
+  {
+   "path": "ab/athena.webp",
+   "sha256": "85f4930d61ca649f01e4842fd6369acf0219593e314ae6ac2f14e0559619a388",
+   "size": 12588
+  },
+  {
+   "path": "ab/atlas.webp",
+   "sha256": "dc5801f9beff3c564c075e3a363e4e8f3e49a74786c9173a8f22d31e3fce68c9",
+   "size": 12588
+  },
+  {
+   "path": "ab/awilix.webp",
+   "sha256": "7640fa7700eacc91c9824636746a6226c392b31e92648d79df63bd748ae46ba6",
+   "size": 10122
+  },
+  {
+   "path": "ab/bacchus.webp",
+   "sha256": "e524cd2c5a99ac47c0628d92fa4f63b6723eddb84e34aa4e5b212877abdcddd5",
+   "size": 12772
+  },
+  {
+   "path": "ab/baron-samedi.webp",
+   "sha256": "7d89e403f88e53c349bb89a4291f874f68b2fafd15ef405f3c4fc7baea8ab1a3",
+   "size": 11362
+  },
+  {
+   "path": "ab/bastet.webp",
+   "sha256": "ff43899d1770c9ec885edede2699c1df3ae2eb4ed09240900fcb466d7f06f884",
+   "size": 11770
+  },
+  {
+   "path": "ab/bellona.webp",
+   "sha256": "93778bc5bed3f7c26124f7caed7d934368d266558e7ff1126983aa3cc8bff174",
+   "size": 11420
+  },
+  {
+   "path": "ab/cabrakan.webp",
+   "sha256": "1981f2e3a08b912e0715d0e49cb526a7b9ac6d4bcc0a34d5b7539d092d59033e",
+   "size": 11954
+  },
+  {
+   "path": "ab/cerberus.webp",
+   "sha256": "08eea359988826e814d60ef0e488ae364da241c558ed70396c09947c07977b25",
+   "size": 10536
+  },
+  {
+   "path": "ab/cernunnos.webp",
+   "sha256": "aae96ca5479d2199cd928e03d6798f2077beec90acd2a6969f79450464155390",
+   "size": 13228
+  },
+  {
+   "path": "ab/chaac.webp",
+   "sha256": "0d85b9baab5245ab588a6b6aa1cb27a90ea474ba773e0e950230978d2ef21a91",
+   "size": 12316
+  },
+  {
+   "path": "ab/charon.webp",
+   "sha256": "1b31dc024490079b37f95df9183b57add20d6c5d0fdbfffb9f860aeb51b99c46",
+   "size": 11422
+  },
+  {
+   "path": "ab/chiron.webp",
+   "sha256": "e6b8b7c82fcb788fd2284211bbf84622de8a8b8ba1679bd1640aeb4c862bcd5e",
+   "size": 11048
+  },
+  {
+   "path": "ab/chronos.webp",
+   "sha256": "ae7aaef5b2e97bc0b26661a0c353996d779f83e3cec9307480c83e83b3a8e50d",
+   "size": 13296
+  },
+  {
+   "path": "ab/cu-chulainn.webp",
+   "sha256": "41b1df63c55625c21d3f48d142d548e47e25a7e19a304dbc9459eee1ea6ee8d1",
+   "size": 10952
+  },
+  {
+   "path": "ab/cupid.webp",
+   "sha256": "1afc4aeb06ae4c5f61e8542ba6f9eb956023faf00edf6aad4a29873b3e1e7179",
+   "size": 10910
+  },
+  {
+   "path": "ab/da-ji.webp",
+   "sha256": "878177c509297af8d690c552df858479d1933fc775186133158b4e8b484556f3",
+   "size": 10856
+  },
+  {
+   "path": "ab/danzaburou.webp",
+   "sha256": "3e7c856a7c711b582e60cb19d75eea7270a0aed806edee7753c4666d3c1a22b4",
+   "size": 10564
+  },
+  {
+   "path": "ab/discordia.webp",
+   "sha256": "49ec351e2765dc9296af71ba05b94bce5e436281165ab86a4936cc3c4b18fe95",
+   "size": 10654
+  },
+  {
+   "path": "ab/eset.webp",
+   "sha256": "d0e2851855969687134c46ef732ba94f0d3a8ca5f6798cb4385ccc2dc497f411",
+   "size": 11296
+  },
+  {
+   "path": "ab/fenrir.webp",
+   "sha256": "7cc9fb8b941a3993cc5f72f49b72787a37eeae92097490370b8616f23946fb06",
+   "size": 12202
+  },
+  {
+   "path": "ab/ganesha.webp",
+   "sha256": "71cb6257e6e59aaa3f78581d75bac1c5679a9241229edabfb19961e43407e644",
+   "size": 10726
+  },
+  {
+   "path": "ab/geb.webp",
+   "sha256": "9c2851fecac0066ed4d9f741185335fa6c5fc97680221ad593f2c7a2e15c14da",
+   "size": 9692
+  },
+  {
+   "path": "ab/gilgamesh.webp",
+   "sha256": "00c802f4c03ef1e9b4351b3e343686c1d819fc227ab39b7c7578a9a503ed98fd",
+   "size": 12196
+  },
+  {
+   "path": "ab/guan-yu.webp",
+   "sha256": "26697a21dbbff2e3fa21e7c624fb4d13e9a9c27e46635046f6cfa93daef60c09",
+   "size": 11812
+  },
+  {
+   "path": "ab/hachiman.webp",
+   "sha256": "b4de749fc5bba78c2dce5802c34f34720bf08c12d27b68a225e9d239fb649593",
+   "size": 12100
+  },
+  {
+   "path": "ab/hades.webp",
+   "sha256": "30fc30a3cc44aee6a0e8479b278f565515887bec7fe21f138616afa706618497",
+   "size": 11172
+  },
+  {
+   "path": "ab/hecate.webp",
+   "sha256": "a6af3e742039eefd8b65103055d531194b73f21cacd4dbb399eda2bab85e36cf",
+   "size": 11900
+  },
+  {
+   "path": "ab/heimdallr.webp",
+   "sha256": "852140426920d83b29a0dd0742d37619518f78598fd8984b3d98461e830e5e55",
+   "size": 12158
+  },
+  {
+   "path": "ab/hel.webp",
+   "sha256": "8721002ce8b002d61acb8b4a67c3ea2f0d75c5fa96c34823d2fc77c0121b4634",
+   "size": 12548
+  },
+  {
+   "path": "ab/hercules.webp",
+   "sha256": "6ec2b24cedfd65bf8b5cc895e3953a47d4a4d32f7c77664ee449143bd8dcdafe",
+   "size": 12506
+  },
+  {
+   "path": "ab/horus.webp",
+   "sha256": "bed0a9ca666853a2225e1d773c5da51574d524d971949606c5e3d9c9a12ef74e",
+   "size": 10654
+  },
+  {
+   "path": "ab/hou-yi.webp",
+   "sha256": "632f0d54426fc6dcf19992439ac2b6ecbc9e26550f9461ec7f62597f7084a26b",
+   "size": 10772
+  },
+  {
+   "path": "ab/hua-mulan.webp",
+   "sha256": "44a3bf9d4a739ae982ac160b6a6466bfe186256e6db3257bf6f7060b084a753c",
+   "size": 9958
+  },
+  {
+   "path": "ab/hun-batz.webp",
+   "sha256": "32f73e0d9e0ad8418ab2c31ca7cf65a0e7b144aff177f4be3384c1b93dc7eef0",
+   "size": 10942
+  },
+  {
+   "path": "ab/ishtar.webp",
+   "sha256": "25c9bf54daa9845a16576ebf17b1adbfb139af6d6dc6b7ecbed68b817eeee878",
+   "size": 12610
+  },
+  {
+   "path": "ab/ix-chel.webp",
+   "sha256": "c0e3bc4457328e48b614e2dac3a014b945ab0805f4eb3f759c14a26b21af9e7d",
+   "size": 10176
+  },
+  {
+   "path": "ab/izanami.webp",
+   "sha256": "951d6be4343ac6818882655d0c9a8e3a0f6c420f27a7ea49145d39dad8016f05",
+   "size": 11276
+  },
+  {
+   "path": "ab/janus.webp",
+   "sha256": "4159ee0094610814cfabb599612a86c6ccf61dfb45659027011437c2c464093b",
+   "size": 10824
+  },
+  {
+   "path": "ab/jing-wei.webp",
+   "sha256": "526f108560a056463ce593141e4b0d3d82bb297200b8bdff48e28a7be9322a24",
+   "size": 11802
+  },
+  {
+   "path": "ab/jormungandr.webp",
+   "sha256": "a6a4390022bb5292d0dcc63d58c8c0418d46f73e12ddc6e2e7895c5f7fd2b8d6",
+   "size": 11818
+  },
+  {
+   "path": "ab/kali.webp",
+   "sha256": "0519ba7fe5e769a132e1b1c8efef9329f1097be45e537e3c51f0cbda15ce5d35",
+   "size": 10992
+  },
+  {
+   "path": "ab/khepri.webp",
+   "sha256": "5fa9af5271a4e92bfc550a0c3bca4175ced04491484743617b18438755f5767a",
+   "size": 12094
+  },
+  {
+   "path": "ab/kukulkan.webp",
+   "sha256": "8d88d3bf74f50e3b551d14ea237cf933f1631104bd54c496daf93769c5d60111",
+   "size": 9926
+  },
+  {
+   "path": "ab/kumbhakarna.webp",
+   "sha256": "2c60b60cbe7c10c07cedf529815a4ebc90b254ffd068ced6fafa50df56fa67ad",
+   "size": 12192
+  },
+  {
+   "path": "ab/kuzenbo.webp",
+   "sha256": "cb92f70ea9d2daae175570d247cb4b4def840df988e1be164dec4fc9598e824d",
+   "size": 11536
+  },
+  {
+   "path": "ab/loki.webp",
+   "sha256": "4776a7dae3c7aba440c15fa56626d1b86f9079558a4a9a849154a2c28e752553",
+   "size": 11268
+  },
+  {
+   "path": "ab/maman-brigitte.webp",
+   "sha256": "47678daa5c8fefdf611428645a4f86f4776b51619df5fd4a074a700dd00d1dad",
+   "size": 12588
+  },
+  {
+   "path": "ab/medusa.webp",
+   "sha256": "fe08b2a2285717e5c7f7614e2cbebdb1ad4b77fed9ba946f5d39a34ac0549768",
+   "size": 10808
+  },
+  {
+   "path": "ab/mercury.webp",
+   "sha256": "897401e52f3f9f43b7b1321dd1e1d3cca782a69c7cdf0d4a70172871c9d39b95",
+   "size": 11976
+  },
+  {
+   "path": "ab/merlin.webp",
+   "sha256": "cd68d2b8825f7032c67abb4f52225bbbf1d7edc36f89a140a3acdbd798997376",
+   "size": 9912
+  },
+  {
+   "path": "ab/mordred.webp",
+   "sha256": "745094227789e1397aaf9d22c220771d60a1377c3ff91bb3e64f50b5e67c4d26",
+   "size": 10602
+  },
+  {
+   "path": "ab/morgan-le-fay.webp",
+   "sha256": "2d66d7cff74da6bafbfa1455306bfa80e3d14520fd5f7691aafe8311a333f32b",
+   "size": 12322
+  },
+  {
+   "path": "ab/ne-zha.webp",
+   "sha256": "e5140ef2b14e5ddbf16152fe41a65bef19143679b8d18129712130ea37317c8f",
+   "size": 10440
+  },
+  {
+   "path": "ab/neith.webp",
+   "sha256": "e5436380a424f93809a90f25f02fb827493325c0592c8fd591aea365a9efa77a",
+   "size": 11142
+  },
+  {
+   "path": "ab/nemesis.webp",
+   "sha256": "eb4ae14dd4e8b12d72a2b19d195ba56cdebfcb1aa2e45a4212eca22947bde02f",
+   "size": 11326
+  },
+  {
+   "path": "ab/nike.webp",
+   "sha256": "5b39a7ea982f74607bc93f15311c73b51a3201626022cd56242de840e1f74cdc",
+   "size": 13318
+  },
+  {
+   "path": "ab/nox.webp",
+   "sha256": "8c2b0ea7f2466b0364c909f853f8c15b160a43651a94f12cd4a096e170bffcd3",
+   "size": 11508
+  },
+  {
+   "path": "ab/nu-wa.webp",
+   "sha256": "c1890a29935e1fce22ec5377d9c10761a2dcb12ae6d78af216a873e8b5ac5538",
+   "size": 10176
+  },
+  {
+   "path": "ab/nut.webp",
+   "sha256": "0cd4f26dbb0d4badc0ff56f3cf0f3513dfa3d2fea7255f3a906c72f31c7c3a0f",
+   "size": 11278
+  },
+  {
+   "path": "ab/odin.webp",
+   "sha256": "58d38296b9a6b793e6c04af2a55755773ed1b267c4a3f28d7bd6e271fcf0c908",
+   "size": 12266
+  },
+  {
+   "path": "ab/osiris.webp",
+   "sha256": "16f8b3d02a580d470d50637e56552d1f78d8d3347b6cd86d43b86046ad15cd4f",
+   "size": 11954
+  },
+  {
+   "path": "ab/pele.webp",
+   "sha256": "24ff9a579c06dfb41107a9c1f7162c79349c612fe1f30e6220e9a1581e6fe71e",
+   "size": 11716
+  },
+  {
+   "path": "ab/poseidon.webp",
+   "sha256": "12e9838ce22abbddb2306c602957acb1ee96f2cf4537bc85fb810b168b5035fa",
+   "size": 10024
+  },
+  {
+   "path": "ab/princess-bari.webp",
+   "sha256": "38dab1f398fd9246e13b500d3320b56dcf4b375d884acce2f08b305c6656acb9",
+   "size": 12336
+  },
+  {
+   "path": "ab/ra.webp",
+   "sha256": "95d71c32ec519b6094ab928e61b62adef8c7f533bd5c1f0ea495b82438ea9943",
+   "size": 10460
+  },
+  {
+   "path": "ab/rama.webp",
+   "sha256": "6a0547b75907772b6107049e1daee053d2aa7f59b702f11912c1828bec3cf020",
+   "size": 11394
+  },
+  {
+   "path": "ab/ratatoskr.webp",
+   "sha256": "8955299e84ede9d6225a37480e021fe5dde5e66a12b21d760e46095310e697df",
+   "size": 12480
+  },
+  {
+   "path": "ab/ravana.webp",
+   "sha256": "06d4a6a057aebbb6e72ec38ca3cf047d2eb103fbf170881c7b75af1a1c63b1ee",
+   "size": 11406
+  },
+  {
+   "path": "ab/scylla.webp",
+   "sha256": "c3aec47637c226deee9dd0a13ab8e92c82d2a90feb78c4a25cda831bcf4702a1",
+   "size": 11210
+  },
+  {
+   "path": "ab/sobek.webp",
+   "sha256": "f0a3099f989b5658861748d902f7d2b8c98f5fb368a25fa168c22be0562c690d",
+   "size": 10428
+  },
+  {
+   "path": "ab/sol.webp",
+   "sha256": "2136be4142025e26a562ae776c7f2f2fa7cb869a180f029948cccce804e2cd74",
+   "size": 11778
+  },
+  {
+   "path": "ab/sun-wukong.webp",
+   "sha256": "897d7500256647af792f63691bd9b3f6e11c8e3d141ec1a67608fbf68e31715d",
+   "size": 12388
+  },
+  {
+   "path": "ab/susano.webp",
+   "sha256": "bb3143cfe8c1077a1dcb29bf723f2811856e7bf5d20cbf737a68cb023450158e",
+   "size": 12226
+  },
+  {
+   "path": "ab/sylvanus.webp",
+   "sha256": "69f4b928468f7c2404eb59a0a919a8d8e9b934addb0727d58a1ac58b747a1995",
+   "size": 11512
+  },
+  {
+   "path": "ab/thanatos.webp",
+   "sha256": "3d98f8dd0e02d5d82c813ccf6ad8306d48813ba43272bd7c8e9ab8a148e8e3d1",
+   "size": 11490
+  },
+  {
+   "path": "ab/the-morrigan.webp",
+   "sha256": "e487e8c21d9d861bf1d72fbc43988a89073596a166fc65581101c67e8e4749a9",
+   "size": 11458
+  },
+  {
+   "path": "ab/thor.webp",
+   "sha256": "c2b95b04e947c1540192d98b1ff3b6e4a4dff8e310eb46d1593126c87427013b",
+   "size": 11582
+  },
+  {
+   "path": "ab/tsukuyomi.webp",
+   "sha256": "6c5a8ec21931dd03528149c151649e37be2647ade097e497b3609a17480dc2c1",
+   "size": 11032
+  },
+  {
+   "path": "ab/ullr.webp",
+   "sha256": "e64e5621e9ca00913c30f39927a5cfe5e3b2e238986a409a34d6ea9882625d46",
+   "size": 10626
+  },
+  {
+   "path": "ab/vulcan.webp",
+   "sha256": "432303d3694353f4fc3c998adfb0310dbdc4ff4ca3867904862d692022d52e0d",
+   "size": 10860
+  },
+  {
+   "path": "ab/xbalanque.webp",
+   "sha256": "59bd15b461ad5fa57b9f4eaa481a342d288b95326b0e87adc5d937096f491a31",
+   "size": 11334
+  },
+  {
+   "path": "ab/xing-tian.webp",
+   "sha256": "7b7db0c80e775ea424430a7498484a2a6f2316263254291bd9cf8e1d2c365d96",
+   "size": 12422
+  },
+  {
+   "path": "ab/yemoja.webp",
+   "sha256": "8767d367cc35955e37d7d6512bdf4620f34c4b20139c09252594ed91aa9e231d",
+   "size": 13118
+  },
+  {
+   "path": "ab/ymir.webp",
+   "sha256": "5d0a566d606a445b7da7c98a359289a29f53274dfcf208b30e89d5fde9ab5886",
+   "size": 10436
+  },
+  {
+   "path": "ab/zeus.webp",
+   "sha256": "4bea871e3058bfbcf3f50b1a5492b41ee9f13626f870a87fd7e003e773982972",
+   "size": 11416
+  },
   {
    "path": "cards/achilles.webp",
    "sha256": "9b54633b3376eafa2b407e29314229c55e3d3d9ccdb763cdf26695e0a08419ae",
@@ -535,8 +1025,8 @@
   },
   {
    "path": "index.html",
-   "sha256": "7731075801a16eb16b14968b43566fdf8c9e000d8c4d2b38d4bdcf70b1251db6",
-   "size": 286117
+   "sha256": "e21fb94990883ee67287a8db07e797268adddffe87d134c3cc76fcc63d8de068",
+   "size": 304761
   },
   {
    "path": "items.webp",

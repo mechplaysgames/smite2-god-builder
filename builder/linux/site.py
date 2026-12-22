@@ -1,7 +1,7 @@
 # Makes the app's copy of the page (fonts included, no outside links) with its version.json. Usage: site.py <page dir> <fonts dir> <out dir> <version> <notes>
 import hashlib,json,os,re,shutil,sys
 P,F,O,V,N=sys.argv[1:6];assert re.fullmatch(r'\d+\.\d+\.\d+',V)
-shutil.rmtree(O,ignore_errors=True);os.makedirs(f'{O}/fonts');shutil.copytree(f'{P}/cards',f'{O}/cards')
+shutil.rmtree(O,ignore_errors=True);os.makedirs(f'{O}/fonts');shutil.copytree(f'{P}/cards',f'{O}/cards');shutil.copytree(f'{P}/ab',f'{O}/ab')
 for f in('gods.webp','items.webp'):shutil.copy(f'{P}/{f}',O)
 css=''
 for w in(400,600,700):shutil.copy(f'{F}/figtree/package/files/figtree-latin-{w}-normal.woff2',f'{O}/fonts');css+=f'@font-face{{font-family:Figtree;font-weight:{w};src:url(fonts/figtree-latin-{w}-normal.woff2)}}\n'

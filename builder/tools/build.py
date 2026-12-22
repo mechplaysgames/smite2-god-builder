@@ -1,5 +1,5 @@
 # Picks builds from smitebrain API downloads. Usage: build.py <api dir> <out.json>
-import json,collections,re,math,sys
+import json,collections,itertools,re,math,sys
 D,OUT=sys.argv[1],sys.argv[2]
 L=lambda n:json.load(open(f'{D}/{n}'))
 I={i['id']:i for i in L('items.json')['data']}
@@ -17,6 +17,19 @@ def prot(k):
 data={r:{x['god']:x for x in L(f'd_{r}.json')['data']} for r in ROLES}
 rec={r:{x['god']:x['builds'] for x in L(f'rb_{r}.json')['data']} for r in ROLES}
 def eq(b,s): return [e for e in b['equipment'] if e['slot']==s and e['item']]
+# Inventory slots fill in the order items are bought: in 99% of cases a half-built item sits after every finished one. So for each
+# pair of items we count which one comes first, for this god and role, then this role, then everyone (tested: right for 81% of pairs).
+cg,cr,ca=collections.Counter(),collections.Counter(),collections.Counter()
+for r_ in ROLES:
+    for g_,bs_ in rec[r_].items():
+        for b_ in bs_:
+            c_=[k for _,k in sorted((e['position'],e['item']) for e in eq(b_,'core') if e['position'] and e.get('tier')==3)]
+            for p_ in itertools.combinations(c_,2): cg[g_,r_,p_]+=1;cr[r_,p_]+=1;ca[p_]+=1
+def first(g,r,a,b):
+    p=(ca[a,b]+2)/(ca[a,b]+ca[b,a]+4);p=(cr[r,(a,b)]+8*p)/(cr[r,(a,b)]+cr[r,(b,a)]+8)
+    return (cg[g,r,(a,b)]+6*p)/(cg[g,r,(a,b)]+cg[g,r,(b,a)]+6)
+def buy_order(g,r,s):
+    return list(max(itertools.permutations(s),key=lambda q:sum(math.log(first(g,r,a,b)) for a,b in itertools.combinations(q,2))))
 out=[]
 for r in ROLES:
     eff=collections.defaultdict(lambda:[0,0.]); pos=collections.defaultdict(list)
@@ -80,7 +93,7 @@ for r in ROLES:
             for e in eq(b,'core'):
                 if e['position']: gp[e['item']].append(e['position'])
         P=lambda k:(sum(gp[k])+8*mp.get(k,3.5))/(len(gp[k])+8)
-        sel.sort(key=P)
+        sel=buy_order(g,r,sel)
         rest=sorted((k for k in S if k not in sel),key=S.get,reverse=True)
         weak=lambda f=lambda k:True:min((k for k in sel[1:] if f(k)),key=S.get,default=None)
         sw=[]; nm=lambda k:I[k]['name']
@@ -121,7 +134,7 @@ for r in ROLES:
         out.append(dict(god=G[g]['name'],pantheon=G[g]['pantheon'],role=r.capitalize(),wr=round(w*100,1),n=n,lb=round(x['winRateLowerBound']*100,1),
           starter=[I[st[0]['item']]['name'],I[st[0]['upgradesTo']]['name'] if st[0].get('upgradesTo') else None]+T(st[0])[1:],
           alt=T(st[1]) if len(st)>1 else None,relic=T(rl[0]),curio=T(cu[0]) if cu else None,
-          core=[T(Q[k])+[round(Q[k]['useRate']*100)] for k in sel],swaps=sw,
+          core=[T(Q[k])+[round(Q[k]['useRate']*100)] for k in sel],before=[round(first(g,r,a,b)*100) for a,b in zip(sel,sel[1:])],swaps=sw,
           bad=M([t for t in ma if t[0]<0][:3]),good=M([t for t in reversed(ma) if t[0]>0][:3]),
           aspect=[I[asp[0]['aspect']]['name'],round(asp[0]['useRate']*100),round(asp[0]['winRate']*100,1),asp[0]['games']] if asp else None))
 out.sort(key=lambda b:(b['god'],-b['n']))

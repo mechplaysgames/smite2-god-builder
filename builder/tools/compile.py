@@ -1,5 +1,5 @@
 # Turns raw picks into the page's data. Usage: compile.py <api dir> <raw.json> <out dir>
-import json,sys,os,re
+import datetime,json,sys,os,re
 D,R,O=sys.argv[1:4]
 F=[i for i in json.load(open(f'{D}/items.json'))['data'] if i['type'] in('item','starter','relic','curio','god-item') and i['status']=='active']
 I={i['name']:i for i in F}; o=json.load(open(R))
@@ -51,8 +51,14 @@ for b in o:
     b['plan']=plans.get((b['god'],b['role'])) or arch(b); b['tag']=t
     used|={x[0] for x in b['core']}|{b['starter'][0],b['relic'][0]}|{x[1] for x in b['swaps']}
     out.append(b)
+def why(n): # a new item has no line yet: use the start of its own description until someone writes one
+    if n in W: return W[n]
+    print('needs a line in why.txt:',n);t=' '.join((I[n]['description'] or '').split());return (t[:140].rsplit(' ',1)[0]+'...' if len(t)>140 else t) or 'New item.'
 used|={n for n in W if n in I} # the match panel can suggest any item described in why.txt
-items=[dict(name=n,cat=cat(n),cost=I[n]['cost'] or REL.get(n),stats=', '.join(label(s) for s in I[n]['stats']),adapt=adaptive(n),why=W[n],up=next((I_['name'] for I_ in F if I_['upgradeOf']==I[n]['id'] and I[n]['type']=='starter'),None)) for n in sorted(used)]
+items=[dict(name=n,cat=cat(n),cost=I[n]['cost'] or REL.get(n),stats=', '.join(label(s) for s in I[n]['stats']),adapt=adaptive(n),why=why(n),up=next((I_['name'] for I_ in F if I_['upgradeOf']==I[n]['id'] and I[n]['type']=='starter'),None)) for n in sorted(used)]
 for n,l in(('items.json',items),('builds.json',out)):
     open(f'{O}/{n}','w').write('[\n'+',\n'.join(json.dumps(x,separators=(',',':'),ensure_ascii=False) for x in l)+'\n]\n')
+m=json.load(open(f'{D}/d_mid.json'))['meta']['scope'];day=lambda s:(lambda d:f"{d.day} {d.strftime('%B %Y')}")(datetime.date.fromisoformat(s[:10]))
+pt={p['id']:p for p in json.load(open(f'{D}/patches.json'))['data']};ids=m['window']['patches'];num=lambda i:i.replace('ob','')
+json.dump({'from':day(m['window']['startsAt']),'to':day(m['window']['endsAt']),'patches':', '.join(map(num,ids[:-1]))+' and '+num(ids[-1]) if len(ids)>1 else num(ids[0]),'latest':num(ids[-1]),'latestDay':day(pt[ids[-1]]['startsAt'])},open(f'{O}/scope.json','w'))
 print(len(items),len(out))

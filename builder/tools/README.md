@@ -1,10 +1,19 @@
-Refresh the builds after a patch:
-1. From https://api.smitebrain.com/v1 save items, gods, and for each role (solo jungle mid carry support)
-   stats/god-details?rank=obsidian&window=30d&role=R as d_R.json and recent-builds?rank=obsidian&window=30d&role=R as rb_R.json.
-2. python3 build.py <api dir> raw.json, then python3 compile.py <api dir> raw.json <page dir>.
-3. Then match.py <api dir> <page dir> writes match.json (Your match panel and matchup reasons). A new god needs a line in kits.txt.
-   If compile.py stops on a KeyError, add a line for that item to why.txt. Update the dates in page.html.
-4. Art: art.py <api dir> <page dir> <cache dir> rebuilds gods.webp, items.webp and art.json (run it when an item or god is added); cards.py does the same for cards/.
-5. pack.py <page dir> builds index.html from tools/page.html with the data inlined. Edit page.html, never index.html.
-6. Republish index.html, gods.webp, items.webp and cards/ (the json files are only inputs). The page declares the capability sample with images, for reading scoreboards.
-7. Linux app: raise the version in linux/package.json, then bash linux/build.sh <work dir> and copy the AppImage to downloads/.
+Weekly refresh, or after a patch:
+1. python3 -I tools/refresh.py <page dir> <repo dir> <work dir>
+   It downloads the stats, rebuilds everything, prints what changed and puts the next app update in <repo dir>/update.
+   VERSION=1.3.0 and NOTES="What's new" set the version and message by hand. Otherwise the version goes up by 0.0.1.
+2. Act on any "needs a line in ..." message, then run it again:
+   why.txt: one line on what an item is for. kits.txt: what a god's abilities do to others. order.txt: which ability to max first, second, third.
+   Without a line the page still works: it uses the item's own description, no kit reasons, or the biggest gain in damage per second.
+3. Open the page and check a few gods.
+4. Commit and push <repo dir>. The Linux app picks it up from main.
+5. Republish index.html and any changed gods.webp, items.webp, cards/ and ab/ files to the web page. It declares the capability sample with images.
+
+What each file does (edit tools/page.html, never index.html):
+- build.py picks each build and its buy order. compile.py adds item details and the dates. match.py makes the Your match rules, matchup reasons and ability order.
+- art.py makes the icon sheets, cards.py the portraits, abil.py the ability icons. They only run when a god or item is added.
+- pack.py puts the page and its data together. linux/site.py and linux/publish.py turn it into an app update.
+- The buy order counts which of two items sits first in recent inventories. Tested on builds it had not seen, it is right for 81% of pairs.
+- order.txt is an estimate. No public leveling stats were found on 22 December 2026.
+
+A change to main.js, preload.js or update.js needs a new AppImage: raise the version in linux/package.json, then bash linux/build.sh <work dir>. D approves each build.

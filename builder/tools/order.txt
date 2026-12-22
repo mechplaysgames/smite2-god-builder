@@ -1,0 +1,99 @@
+# god|which basic ability to max first, second, third (1-3). Claude's own estimate from what each rank adds; no leveling stats exist.
+Achilles|132
+Agni|213
+Ah Puch|231
+Aladdin|123
+Amaterasu|321
+Anhur|231
+Anubis|132
+Aphrodite|231
+Apollo|132
+Ares|132
+Artemis|321
+Artio|132
+Athena|312
+Atlas|132
+Awilix|231
+Bacchus|231
+Baron Samedi|123
+Bastet|213
+Bellona|231
+Cabrakan|312
+Cerberus|213
+Cernunnos|213
+Chaac|123
+Charon|132
+Chiron|213
+Chronos|123
+Cu Chulainn|123
+Cupid|123
+Da Ji|123
+Danzaburou|123
+Discordia|123
+Eset|123
+Fenrir|312
+Ganesha|132
+Geb|213
+Gilgamesh|123
+Guan Yu|321
+Hachiman|213
+Hades|312
+Hecate|123
+Heimdallr|123
+Hel|132
+Hercules|123
+Horus|213
+Hou Yi|123
+Hua Mulan|123
+Hun Batz|231
+Ishtar|123
+Ix Chel|123
+Izanami|123
+Janus|213
+Jing Wei|213
+Jormungandr|213
+Kali|213
+Khepri|321
+Kukulkan|132
+Kumbhakarna|213
+Kuzenbo|132
+Loki|312
+Maman Brigitte|213
+Medusa|123
+Mercury|123
+Merlin|123
+Mordred|123
+Morgan Le Fay|312
+Ne Zha|123
+Neith|123
+Nemesis|213
+Nike|123
+Nox|213
+Nu Wa|321
+Nut|123
+Odin|123
+Osiris|123
+Pele|123
+Poseidon|132
+Princess Bari|123
+Ra|123
+Rama|123
+Ratatoskr|231
+Ravana|132
+Scylla|213
+Sobek|231
+Sol|213
+Sun Wukong|213
+Susano|123
+Sylvanus|213
+Thanatos|123
+The Morrigan|213
+Thor|312
+Tsukuyomi|213
+Ullr|132
+Vulcan|132
+Xbalanque|213
+Xing Tian|123
+Yemoja|213
+Ymir|231
+Zeus|132
