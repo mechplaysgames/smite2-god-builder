@@ -1,0 +1,99 @@
+# god|key=ability. M: movement, C: hard crowd control, H: healing, A: cuts healing, T: beats armour or big health, K: pushes away, I: ignores or dodges, S: stealth, B: blocks or shields, R: long range
+Achilles|M=Combat Dodge|C=Shield of Achilles|H=Radiant Glory
+Agni|M=Path of Flames|C=Noxious Fumes|A=Noxious Fumes|R=Rain Fire
+Ah Puch|A=Undead Surge|R=Fleeting Breath
+Aladdin|M=Agile Run
+Amaterasu|M=Glorious Charge|C=Dazzling Offensive|H=Divine Presence
+Anhur|M=Disperse|K=Impale|C=Impale
+Anubis|C=Mummify|H=The Scales|R=Death Gaze
+Aphrodite|K=Back Off!|H=Love Birds|I=Undying Love
+Apollo|M=The Moves|C=Serenade
+Ares|C=No Escape|A=Searing Flesh
+Artemis|C=Transgressor's Fate|R=Suppress the Insolent
+Artio|M=Heavy Charge|C=Ferocious Roar|A=Maul Prey
+Athena|M=Preemptive Strike|C=Confound|I=Defender of Olympus
+Atlas|M=Kinetic Charge|C=Gravity Pull|T=Gamma-Ray Burst
+Awilix|M=Summon Suku|C=Gravity Surge
+Bacchus|M=Belly Flop|C=Belch of the Gods|H=Chug|A=Belch of the Gods
+Baron Samedi|C=Wrap It Up|H=Consign Spirits
+Bastet|M=Pounce|C=Ensnaring Claw|H=Nightstalker
+Bellona|M=Shield Bash|C=Eagle's Rally|H=Scourge|B=Shield Bash
+Cabrakan|C=Seismic Crush|B=Refraction Shield
+Cerberus|M=Soul Expulsion|C=Paralyzing Spit|H=Spirit of Death|A=Spirit of Death
+Cernunnos|M=Horn Charge|C=Bramble Blast|T=Shifter of Seasons
+Chaac|M=Torrent|C=Storm Call|H=Rain Dance
+Charon|M=Swift Voyage|C=Swift Voyage
+Chiron|M=Giddyup!|H=Herbal Medicine|T=Masterful Shot|R=Masterful Shot
+Chronos|C=Stop Time|H=Accelerate|I=Rewind
+Cu Chulainn|M=Salmon's Leap|C=Spear of Mortal Pain|A=Barbed Spear
+Cupid|M=Flutter|C=Fields of Love|H=Share the Love
+Da Ji|M=Trickster Spirit|C=Paolao
+Danzaburou|C=Alluring Spirits|H=Alluring Spirits|R=Uproarious Rocket
+Discordia|M=Erratic Behavior|C=Strife|S=Erratic Behavior|R=Golden Apple of Discord
+Eset|C=Spirit Ball|B=Dispel Magic
+Fenrir|M=Unchained|C=Ragnarok|H=Seething Howl
+Ganesha|M=Remove Obstacles|C=Ohm
+Geb|M=Roll Out|C=Shock Wave|B=Stone Shield
+Gilgamesh|M=Hero's Advance|C=Drop Kick|K=Drop Kick
+Guan Yu|M=Warrior's Will|H=Conviction
+Hachiman|M=Iaijutsu|I=Mounted Archery
+Hades|M=Death from Below|C=Shroud of Darkness|H=Devour Souls
+Hecate|M=Open the Gates|B=Repel Magic
+Heimdallr|M=The Bifrost
+Hel|H=Switch Stances
+Hercules|M=Driving Strike|C=Earthbreaker|H=Mitigate Wounds|K=Driving Strike
+Horus|M=Fracture|C=Updraft|H=Protector's Surge|T=Fracture
+Hou Yi|M=Divebomb|C=Divebomb
+Hua Mulan|M=Divine Mastery|C=Grapple|H=Spear Thrust
+Hun Batz|M=Somersault|C=Fear No Evil
+Ishtar|M=Jolt|C=Blades of Retribution
+Ix Chel|C=Lunar Invocation|H=Great End
+Izanami|C=Dark Portal|A=Spectral Projection|S=Fade Away|T=Death Draws Nigh
+Janus|M=Portal|R=Through Space and Time
+Jing Wei|M=Agility|K=Persistent Gust
+Jormungandr|C=Consuming Bellow|A=Venomous Haze|I=Immovable
+Kali|M=Nimble Strike|C=Incense|H=Nimble Strike|I=Destruction|T=Marked for Death
+Khepri|C=Abduct|B=Fortitude
+Kukulkan|R=Zephyr
+Kumbhakarna|M=Throw Back|C=Mighty Yawn|I=Sleepy
+Kuzenbo|M=Sumo Slam|K=Watery Grave
+Loki|M=Assassinate|S=Vanish
+Maman Brigitte|M=Spirit Seize|I=Spirit Seize
+Medusa|M=Lacerate|C=Petrify|A=Acid Spray
+Mercury|M=Special Delivery|C=Special Delivery
+Merlin|M=Flicker|C=Vortex
+Mordred|C=Heart Slash|M=Wrath of the Forsaken|T=Bloodrage
+Morgan Le Fay|C=Sigil Mastery|K=Dragonflight
+Ne Zha|M=Wind Fire Wheels|C=Armillary Sash|H=Flaming Spear
+Neith|M=Back Flip|C=Spirit Arrow|H=Unravel|R=World Weaver
+Nemesis|M=Swift Vengeance|T=Divine Judgement|B=Retribution|H=Retribution
+Nike|M=Valiant Leap|C=Valiant Leap|B=Barrier Formation
+Nox|M=Shadow Step|C=Shadow Lock|R=Night Terror
+Nu Wa|C=Strength of Wood|S=Mysterious Fog|T=Clay Soldiers|R=Fire Shards
+Nut|M=Warp|C=Crashing Comet
+Odin|M=Lunge|C=Gungnir's Might|A=Ring of Spears|B=Raven Shout
+Osiris|M=Lord of the Afterlife|A=Lord of the Afterlife|C=Judgement Tether
+Pele|M=Volcanic Lightning|C=Eruption|H=Everlasting Flame
+Poseidon|C=Release the Kraken!|R=Tidal Surge
+Princess Bari|M=Reverent Steps|K=Warding Gust|I=Spirit's Cadence
+Ra|H=Solar Blessing|R=Searing Pain
+Rama|M=Rolling Assault|R=Astral Barrage
+Ratatoskr|M=Dart|C=Through the Cosmos
+Ravana|M=Mystic Rush|C=10-Hand Shadow Fist|H=10-Hand Shadow Fist|I=Overhead Kick
+Scylla|M=Sentinel|C=Sic 'Em
+Sobek|M=Charge Prey|C=Charge Prey|H=Sickening Strike|A=Sickening Strike|K=Tail Whip
+Sol|H=Radiance
+Sun Wukong|M=72 Transformations|H=Somersault Cloud|I=Somersault Cloud
+Susano|M=Jet Stream|C=Wind Siphon
+Sylvanus|C=Nature's Grasp|H=Wisps|T=Verdant Growth
+Thanatos|M=Hovering Death|C=Soul Reap|H=Death Scythe|T=Death Scythe
+The Morrigan|C=Deadly Aspects|S=Confusion
+Thor|M=Mjolnir's Attunement|C=Tectonic Rift
+Tsukuyomi|M=Piercing Moonlight
+Ullr|M=Glory Bound|C=Thrown Axe|T=Glory Bound
+Vulcan|M=Backfire|K=Magma Bomb|T=Inferno Cannon|R=Earthshaker
+Xbalanque|M=Rising Jaguar
+Xing Tian|M=Sky-Cutting Axe|C=Hook Slam|H=Smouldering Rage|T=Furious Roar
+Yemoja|H=Mending Waters|K=Riptide|B=River's Rebuke
+Ymir|C=Frost Breath
+Zeus|C=Detonate Charge

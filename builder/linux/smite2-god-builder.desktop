@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Smite 2 god builder
+Comment=Smite 2 builds for every god
+Exec=smite2-god-builder
+Icon=smite2-god-builder
+Categories=Game;Utility;
+StartupWMClass=smite2-god-builder

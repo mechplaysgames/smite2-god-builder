@@ -1,0 +1,547 @@
+{
+ "version": "1.1.0",
+ "notes": "First",
+ "minApp": "1.1.0",
+ "files": [
+  {
+   "path": "cards/achilles.webp",
+   "sha256": "9b54633b3376eafa2b407e29314229c55e3d3d9ccdb763cdf26695e0a08419ae",
+   "size": 30398
+  },
+  {
+   "path": "cards/agni.webp",
+   "sha256": "16c4b1987e74d1d95b0e4dbe1f20be32d000eaf0aa6bb2f5fe2dd1f6f315631c",
+   "size": 30586
+  },
+  {
+   "path": "cards/ah-puch.webp",
+   "sha256": "8f476eb09bbae00cf886bb87ffc5c6044d424289f0f797c0cc444aeb394447d1",
+   "size": 41458
+  },
+  {
+   "path": "cards/aladdin.webp",
+   "sha256": "cbfdcc8b093921dda9a28cb1ab91fcb8a30a03c596bcb017753580f7a4aea23a",
+   "size": 25740
+  },
+  {
+   "path": "cards/amaterasu.webp",
+   "sha256": "95c6385e1b9580755c4aaa97d35a4cae8d6ca8add6249ff543146fd1f55ea337",
+   "size": 36082
+  },
+  {
+   "path": "cards/anhur.webp",
+   "sha256": "d727cbc42787b7c6ff30446fd9a280eb7363c7e8e9088993c9651b46c26ea0ad",
+   "size": 27428
+  },
+  {
+   "path": "cards/anubis.webp",
+   "sha256": "533b33ad6abc1d1e70ec8669d95f8abeb5d777ce516f9b419deb9a3569b6d7ae",
+   "size": 29188
+  },
+  {
+   "path": "cards/aphrodite.webp",
+   "sha256": "27b641102985d1dd3981abb1d4c224d018c544aff127fa53e3bb4d3367887c63",
+   "size": 36860
+  },
+  {
+   "path": "cards/apollo.webp",
+   "sha256": "b7bc569a3db365e29fab7e94610fe9331b6cd7dd49e4a42c17d242aff88c5b8a",
+   "size": 22808
+  },
+  {
+   "path": "cards/ares.webp",
+   "sha256": "2683161a79c5eb2cda411a7d99c7899c91f41b7e6e2e2b591b5ff98711034235",
+   "size": 28236
+  },
+  {
+   "path": "cards/artemis.webp",
+   "sha256": "b5bb08bd3a1bbfd738cc97b6803ee717cfa83c67e6b26c0bea07ca256825afbb",
+   "size": 32450
+  },
+  {
+   "path": "cards/artio.webp",
+   "sha256": "008589e16edd197144ad0e41fe2f068ed83d218de7c26fd760ee2b183a4f7a23",
+   "size": 31586
+  },
+  {
+   "path": "cards/athena.webp",
+   "sha256": "ec1dd5b2a2419ab76e5b513606d1d2e8f007dcaba57e39a35ef82f1f664d9bcd",
+   "size": 30744
+  },
+  {
+   "path": "cards/atlas.webp",
+   "sha256": "421c0dc6a18c6a6207a9c5695f4c66a98831f517fabea11e88da6edaeb7fcfad",
+   "size": 32530
+  },
+  {
+   "path": "cards/awilix.webp",
+   "sha256": "55b9c013d0c561625ccb2b8b9910cf70f9da55f9a95f64d29c1b5f277573d7c9",
+   "size": 35336
+  },
+  {
+   "path": "cards/bacchus.webp",
+   "sha256": "9886449e12dbc419e8e71f7df199be420e5943589b6bd6139b6ccbb31d68c054",
+   "size": 26694
+  },
+  {
+   "path": "cards/baron-samedi.webp",
+   "sha256": "07af33df8c9dec010c851c73263ad0e9563ceaaf852d2b81198acb862d460b4a",
+   "size": 28816
+  },
+  {
+   "path": "cards/bastet.webp",
+   "sha256": "a740d960ce31a848c948e29ca82b44312e4895e7778d8e1cc8029e89d81f8c1b",
+   "size": 24126
+  },
+  {
+   "path": "cards/bellona.webp",
+   "sha256": "4ea9ac57434d9d84406aa1ecdc3f538c41ad4520e17ce726044717e82cb49005",
+   "size": 33822
+  },
+  {
+   "path": "cards/cabrakan.webp",
+   "sha256": "9c26b2b2111e7fea91b839f531988feb9412feea9a60aead96cd829ff590c642",
+   "size": 31664
+  },
+  {
+   "path": "cards/cerberus.webp",
+   "sha256": "e99d89db28653b05954b974557f78081b850b007efe2a10bc2b366465b84ef87",
+   "size": 32868
+  },
+  {
+   "path": "cards/cernunnos.webp",
+   "sha256": "12605f50f74ddc1596ca18d412ba2417cee24a85b77022b3ca9e982381f8d935",
+   "size": 35784
+  },
+  {
+   "path": "cards/chaac.webp",
+   "sha256": "7d1501331b161c349769164ac4ce823cfc4cbfc66363ceee737431969c757127",
+   "size": 31508
+  },
+  {
+   "path": "cards/charon.webp",
+   "sha256": "83e36dc5c56095c51c70d2df110b042aee26c2c63d4c6e75d3fc7528f9f041a5",
+   "size": 27158
+  },
+  {
+   "path": "cards/chiron.webp",
+   "sha256": "2477d824572962d67ef843997f1db97e3c1382af67b9e5e3f4f87c019803a287",
+   "size": 36806
+  },
+  {
+   "path": "cards/chronos.webp",
+   "sha256": "abe5f0f35ad235c50c8d6a733e876a90699ed4f005b8e046a5f90bc5e9120b9b",
+   "size": 36534
+  },
+  {
+   "path": "cards/cu-chulainn.webp",
+   "sha256": "d919caeda14f5016df2e4076839db60f5034cd95f810ebbec318fb3997f6c296",
+   "size": 42360
+  },
+  {
+   "path": "cards/cupid.webp",
+   "sha256": "295ace26d233faf2f5556e06dc9f69f86092973bc3aa596a6eaeee1cd4c3b9c8",
+   "size": 23832
+  },
+  {
+   "path": "cards/da-ji.webp",
+   "sha256": "59096c67da235db219ce766d2aa51a99beb2e04d9effbcfbccec591fa63d6449",
+   "size": 32246
+  },
+  {
+   "path": "cards/danzaburou.webp",
+   "sha256": "22189e7a1c3374bfb25ad6330f2aebb4892104193ef27673bbac2a3cdc60c20e",
+   "size": 32388
+  },
+  {
+   "path": "cards/discordia.webp",
+   "sha256": "d8f2da7a53ef824adda760e5b91f3eecc08c2e0649da7bcaeb29f5028ffcb65d",
+   "size": 25090
+  },
+  {
+   "path": "cards/eset.webp",
+   "sha256": "44bd0f94893198c317f3b761c8c85a6c7ae5a228ceed5c016e7939fb0024a75b",
+   "size": 35192
+  },
+  {
+   "path": "cards/fenrir.webp",
+   "sha256": "5e70fb9f383549f89e1d4adabf1eeb31aba9aa26bdf65202c4706b417d146923",
+   "size": 27676
+  },
+  {
+   "path": "cards/ganesha.webp",
+   "sha256": "16d5fed3aacfbf2c784a034209e5b2b29ed1ca87258795322b464e2614baa816",
+   "size": 32214
+  },
+  {
+   "path": "cards/geb.webp",
+   "sha256": "ca6a8a4aa1873551f56ac48f7eba28f167c475f0a3621a86ff28fc89585b22d1",
+   "size": 28208
+  },
+  {
+   "path": "cards/gilgamesh.webp",
+   "sha256": "b61791fb733dd739a6be0d837780e962ed3e1d025c69ee836fcaeaf00a7c74c2",
+   "size": 32916
+  },
+  {
+   "path": "cards/guan-yu.webp",
+   "sha256": "612166b8f203395b1d1beadd67d1d232445a67171b037c0f3d25910638ba4345",
+   "size": 33152
+  },
+  {
+   "path": "cards/hachiman.webp",
+   "sha256": "c61584e5dbe41daf91dfbffb64af3c6477f5b69a9a410b099b7173e25b7cdf38",
+   "size": 31286
+  },
+  {
+   "path": "cards/hades.webp",
+   "sha256": "98ac5d1f16c60aad68863885e8ffcd82067fe2e235bcb84be22187c7f4dec523",
+   "size": 27606
+  },
+  {
+   "path": "cards/hecate.webp",
+   "sha256": "3126c25a8dfb04cd1ba695a4fd2c17346f4944506bce2c08cde216eff78dc570",
+   "size": 26378
+  },
+  {
+   "path": "cards/heimdallr.webp",
+   "sha256": "ecfc4f1e865e20870788b73fd33c3b1d6bd5c49d377f1253b027f3a5e0d72cf2",
+   "size": 24700
+  },
+  {
+   "path": "cards/hel.webp",
+   "sha256": "dc973187287ffaac017de24ffec4ac94b6b7569ea532f0e32f965ea242ea6e28",
+   "size": 24822
+  },
+  {
+   "path": "cards/hercules.webp",
+   "sha256": "98dd690929c21615af6f8da53a998c06bb22332e446f5cadfc9fc5805235ff4c",
+   "size": 33940
+  },
+  {
+   "path": "cards/horus.webp",
+   "sha256": "662c509d25c6ee56ed5787fa6d4e4199aba196fe3acd5d30ad49d871af94d8d0",
+   "size": 30120
+  },
+  {
+   "path": "cards/hou-yi.webp",
+   "sha256": "554ce3360e62abd8c26f47548ffcd81e078cdf9f000432755c8724d40a6cbc2f",
+   "size": 44376
+  },
+  {
+   "path": "cards/hua-mulan.webp",
+   "sha256": "b06551201549d14267e90da0c569ed3f9108d13a9303f53aeb6ceecaa7ef7e64",
+   "size": 30736
+  },
+  {
+   "path": "cards/hun-batz.webp",
+   "sha256": "5cf0166de10dcfabe2d69dfa9aa0470cd3bb509ade9db8dbdaa8342dcd6851ec",
+   "size": 38130
+  },
+  {
+   "path": "cards/ishtar.webp",
+   "sha256": "1c118c535db9abb37ae72e1ec9169017fb5375fe4ae6c4c1a342d57641830808",
+   "size": 35970
+  },
+  {
+   "path": "cards/ix-chel.webp",
+   "sha256": "aa04943ba9ad9127782a6d49e62c7a9453874a1ad1041506d4683cde8e0ed779",
+   "size": 30044
+  },
+  {
+   "path": "cards/izanami.webp",
+   "sha256": "7ad5a260acba8786283a0e04e8e6b03a7ee6ca8aadc2a1814c6cc1191b2debec",
+   "size": 23814
+  },
+  {
+   "path": "cards/janus.webp",
+   "sha256": "d082658ff9eca0fa8ae28f7d4b61cd9489146212d429144c4e0ccb7e64a3394b",
+   "size": 39474
+  },
+  {
+   "path": "cards/jing-wei.webp",
+   "sha256": "4db24b785216cddae433442e46860fe0a92e388437f7e193f11ac16645893abd",
+   "size": 27520
+  },
+  {
+   "path": "cards/jormungandr.webp",
+   "sha256": "5314e6baf9bb7f10cb48d011fcc42404be4040081414a6c3e9c3c0782dfc0900",
+   "size": 36536
+  },
+  {
+   "path": "cards/kali.webp",
+   "sha256": "403c459245ae4ab05c913f88c8cc138629fb5334a42c9f9884891f24d2a8f9f9",
+   "size": 37904
+  },
+  {
+   "path": "cards/khepri.webp",
+   "sha256": "1e383a7b87ae8199f8cbd0eb6e7f35e99a173aec7599e1f4c684116d8396892c",
+   "size": 26058
+  },
+  {
+   "path": "cards/kukulkan.webp",
+   "sha256": "a247027e222ebc447096302cdc556642ad0cdf3a0e2c00384d634c94fcd7e79f",
+   "size": 28204
+  },
+  {
+   "path": "cards/kumbhakarna.webp",
+   "sha256": "6af2815e80945fd5d181f6141790fbe14ae99d3f2ebc9a72396f329b036fc0bd",
+   "size": 41720
+  },
+  {
+   "path": "cards/kuzenbo.webp",
+   "sha256": "156547ebccb74d9eadfefc1b52d561ad875f7140d3b03e7bf43bf6fc560e1dd5",
+   "size": 42924
+  },
+  {
+   "path": "cards/loki.webp",
+   "sha256": "5a82e824952520601a220afc583142e74aaaf349c00d5eb7407810531dc3187a",
+   "size": 24574
+  },
+  {
+   "path": "cards/maman-brigitte.webp",
+   "sha256": "6e84d9f2587f47558dfda93ab2729333850808682a73a0dd98960667b463d48f",
+   "size": 25176
+  },
+  {
+   "path": "cards/medusa.webp",
+   "sha256": "28b4e2153ac5758309346fd3b99c6c75279a8fd3113af7041ed61b3cd740c445",
+   "size": 33382
+  },
+  {
+   "path": "cards/mercury.webp",
+   "sha256": "8e478c69ebbbb3489cd1c4b7f40fac23ddb927958975c7cc90f9efe73473e2af",
+   "size": 31378
+  },
+  {
+   "path": "cards/merlin.webp",
+   "sha256": "b921dca035ea0d9b2014b2a78181c83bb94b7080f4442e06fbb2f5f58e91e38a",
+   "size": 31894
+  },
+  {
+   "path": "cards/mordred.webp",
+   "sha256": "4610bac7cdad5fd424c1be6307793f823d9cac0cc289abd69de3e5868cf8d373",
+   "size": 22178
+  },
+  {
+   "path": "cards/morgan-le-fay.webp",
+   "sha256": "2f2763d5363abe78d1524f20f70c666a9ca883f9fe2c382d1f104746a4ef1631",
+   "size": 22754
+  },
+  {
+   "path": "cards/ne-zha.webp",
+   "sha256": "4864958258bf92a94b6c523af4f05f996f867056fdfb3810d366d0954ec934d8",
+   "size": 29922
+  },
+  {
+   "path": "cards/neith.webp",
+   "sha256": "691c5715a0b4a8c2d5dc8ff653beb6b6777afe47067010e3f8b31c0a22851abf",
+   "size": 25316
+  },
+  {
+   "path": "cards/nemesis.webp",
+   "sha256": "8d6154138cf9c6cc0cc52f2ec67e0081fff7b335d5c4283ed52215ce2294245b",
+   "size": 36376
+  },
+  {
+   "path": "cards/nike.webp",
+   "sha256": "e69adbb0f47c118277b7f71d9c3b5294e6d817021e3f3f39b6b24af2bfc30287",
+   "size": 34234
+  },
+  {
+   "path": "cards/nox.webp",
+   "sha256": "55ec17575ae13551dfc1f8b26f94535f27d15616d4d51a431a3230b8302c7af8",
+   "size": 39166
+  },
+  {
+   "path": "cards/nu-wa.webp",
+   "sha256": "cc625421afdeac09476705e710146128cd1a2893a4123211bddb7c261234077b",
+   "size": 32864
+  },
+  {
+   "path": "cards/nut.webp",
+   "sha256": "e5bcd26b7f25f39523ba67c17b0e93bd91c5ae914c0dc8f1b2893cb10eba16fa",
+   "size": 25018
+  },
+  {
+   "path": "cards/odin.webp",
+   "sha256": "e39bcf223573ae473a9ba44e503e1ba12daa09c96d0be37a1fa9d3f0e0e071d5",
+   "size": 22916
+  },
+  {
+   "path": "cards/osiris.webp",
+   "sha256": "6ec91ee07075fb51e8bdd04425c2b00b1358a80cacda1baa53b0bebd041f57cb",
+   "size": 44702
+  },
+  {
+   "path": "cards/pele.webp",
+   "sha256": "a38a12037f4adf46a50f1430fae4acabe313fdfdd52f83d3f86323a1e1c558d1",
+   "size": 28670
+  },
+  {
+   "path": "cards/poseidon.webp",
+   "sha256": "6ad326454fb1ba776ed43d9b4032aad97fdb95df843797eff43f89687ade0791",
+   "size": 29472
+  },
+  {
+   "path": "cards/princess-bari.webp",
+   "sha256": "9c65484cd562c8e34b86a1f4ace4e03a4e2cd1e8914b4a2b1d54e0e37b27d282",
+   "size": 27278
+  },
+  {
+   "path": "cards/ra.webp",
+   "sha256": "d1dbfb7d840d77109585b91f6cb83cef4027b3480852377ed5e5f658944a4057",
+   "size": 36934
+  },
+  {
+   "path": "cards/rama.webp",
+   "sha256": "85d9cde482eff6a6358bc295ca2f87675527cafb9f39199e70c4d8aaa726f92b",
+   "size": 35632
+  },
+  {
+   "path": "cards/ratatoskr.webp",
+   "sha256": "57bea2e5bb8c42d17c78165094a17712922a9db67c95a82310bf6211a3914127",
+   "size": 34438
+  },
+  {
+   "path": "cards/ravana.webp",
+   "sha256": "269d2406f0769857dc57f03af2ccbd62e2ca30af4b5d5e9495c5e48a47ce781a",
+   "size": 47416
+  },
+  {
+   "path": "cards/scylla.webp",
+   "sha256": "a8937e0a795b23478643b64e5158ab083ac2b1295fde7467c7f2cf2f94c568e9",
+   "size": 34892
+  },
+  {
+   "path": "cards/sobek.webp",
+   "sha256": "bcc7be1eb1f917f1cb762bee1045c1c356505562e9ff9ed94d411445c625e798",
+   "size": 23974
+  },
+  {
+   "path": "cards/sol.webp",
+   "sha256": "38121e33724ce4e5f5ef44571e6e99ac359a1b87604808c0694411eca54e2c46",
+   "size": 26684
+  },
+  {
+   "path": "cards/sun-wukong.webp",
+   "sha256": "3e6d28e353220ef38da4ea0ce859d472d41801daa5022e3089fe27b612e1c529",
+   "size": 32540
+  },
+  {
+   "path": "cards/susano.webp",
+   "sha256": "a680aab464cf2e4bf1233d9c23624827d972ef5432297056edd5259fa215504a",
+   "size": 29038
+  },
+  {
+   "path": "cards/sylvanus.webp",
+   "sha256": "8b8ec27a745d2d5852d7ac4581d22c881496a9e00c6430c1913ed87ff28375d4",
+   "size": 37274
+  },
+  {
+   "path": "cards/thanatos.webp",
+   "sha256": "84a21a11b290da51aef99d2c726c2c688001cebd54e9e3b5664e187fc201822e",
+   "size": 30778
+  },
+  {
+   "path": "cards/the-morrigan.webp",
+   "sha256": "922d899fa28f44f7e37f4d1faccf1888c9dde309e48e130bc464ab5b3aedc1ab",
+   "size": 32346
+  },
+  {
+   "path": "cards/thor.webp",
+   "sha256": "4dd4923953bafeb220ff1f87a868801f84432587a42bfcb992804464796bd3a2",
+   "size": 32238
+  },
+  {
+   "path": "cards/tsukuyomi.webp",
+   "sha256": "5e1bfc8b9d594d5562192dbf150fd729a734c8991814d095e3f8d8f21cdfc68e",
+   "size": 30758
+  },
+  {
+   "path": "cards/ullr.webp",
+   "sha256": "8154ee03babe7af9d6054ed0d21b14b7300d1664a071f32c1693ea0812013c3e",
+   "size": 33820
+  },
+  {
+   "path": "cards/vulcan.webp",
+   "sha256": "ddf38d983c84ada9a7ecb29bb6095519939ed71d2fd72526dcb24065d2a660c6",
+   "size": 30024
+  },
+  {
+   "path": "cards/xbalanque.webp",
+   "sha256": "089423cfb065ef782aa0887b74a2c3419340183b80fe7edd6895797ccb86f0ff",
+   "size": 36060
+  },
+  {
+   "path": "cards/xing-tian.webp",
+   "sha256": "963c61b8c917753c9a7c585bf9554b02962807c966d3a06dd2e8720d03320d69",
+   "size": 40226
+  },
+  {
+   "path": "cards/yemoja.webp",
+   "sha256": "09145e57c35624be5f93cb9adf6b2971c1ccd8052cf8cd672c45e7497c2d510d",
+   "size": 36746
+  },
+  {
+   "path": "cards/ymir.webp",
+   "sha256": "4d4c503fc8106faae5613c235c13b3f97cf0ec56f285cf9424789c84ec494324",
+   "size": 30038
+  },
+  {
+   "path": "cards/zeus.webp",
+   "sha256": "2faeaf54bb39656a7bea2451ef1ade1d05f62f8bea170ad599795eca7c41e36e",
+   "size": 37694
+  },
+  {
+   "path": "fonts.css",
+   "sha256": "b399a2a6d1dfd0e641a563375733cf365e9bf29477d3ba446302f7db113b3e63",
+   "size": 364
+  },
+  {
+   "path": "fonts/LICENSE-figtree",
+   "sha256": "ee23e6c84000126692e112ff067b456470493349f993ceaa8b4d3766dd6fad5d",
+   "size": 4498
+  },
+  {
+   "path": "fonts/LICENSE-marcellus",
+   "sha256": "a015677ab0010a8c14729226613516401d56e7c0f929ae54f1549eada2bab12c",
+   "size": 4430
+  },
+  {
+   "path": "fonts/figtree-latin-400-normal.woff2",
+   "sha256": "8f98dd642986f1fa39c45b89665a57372897c235b36028e0e4a136e43dc5f8ab",
+   "size": 11384
+  },
+  {
+   "path": "fonts/figtree-latin-600-normal.woff2",
+   "sha256": "367d713287918784702563518f59239989da815c80d3c7337686b9816635a08b",
+   "size": 11544
+  },
+  {
+   "path": "fonts/figtree-latin-700-normal.woff2",
+   "sha256": "7ec4f08d09f91d349917dd6592f6aaae66d8fe1bbd58fa24707961e79236616e",
+   "size": 11376
+  },
+  {
+   "path": "fonts/marcellus-latin-400-normal.woff2",
+   "sha256": "8a539799d12e3a144273288055490f57e1eee84da7a9145f085bc522e80719c3",
+   "size": 14552
+  },
+  {
+   "path": "gods.webp",
+   "sha256": "883bdee959cc3011fa1715bc235fbba4b902a019978d358d891a5b2ae85668a2",
+   "size": 248334
+  },
+  {
+   "path": "index.html",
+   "sha256": "7731075801a16eb16b14968b43566fdf8c9e000d8c4d2b38d4bdcf70b1251db6",
+   "size": 286117
+  },
+  {
+   "path": "items.webp",
+   "sha256": "9cf095840dc43b4bded935d8134cc079ecdfce96efa3c96838cbcc4811a65054",
+   "size": 323116
+  }
+ ]
+}

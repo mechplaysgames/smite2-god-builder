@@ -1,0 +1,133 @@
+Amanita Charm|Drops a healing mushroom that also cuts the damage your team takes. Best when a fight has a clear place to stand.
+Ancient Signet|High Intelligence and mana early, plus extra ability damage that grows with your level.
+Arondight|Reveals nearby enemies and speeds you up, so it helps you start picks and chase.
+Ashwhorl Acorn|Ratatoskr's own item. It upgrades Flurry.
+Briskberry Acorn|Ratatoskr's own item. It upgrades Dart.
+Thistlethorn Acorn|Ratatoskr's own item. It upgrades Acorn Blast.
+Avatar's Parashu|The biggest Strength item here. Its active adds 25% more and stops enemies moving you, so save it for a big fight.
+Avenging Blade|Your attacks strip protections, and strip twice as much from gods who heal or are in the jungle.
+Bancroft's Talon|Gets stronger as your health drops, so it rewards trading and gives you lifesteal to come back.
+Barbed Carver|Ability hits stack wounds that make your later hits hurt more. It suits several quick abilities on one target.
+Berserker's Shield|Physical protection with attack speed. Dropping below 60% health gives you more of both.
+Blinking Abyss|Upgrades your Blink so it works in combat, with a little damage and extra stats.
+Blood-Bound Book|A cheap Intelligence item with a shield on demand, which buys time to finish a combo.
+Book of Thoth|Buy it early so it has time to stack. It turns mana into Intelligence for the rest of the game.
+Bracer of the Abyss|Each hit builds attack damage, so it pays off if you keep attacking gods.
+Bragi's Harp|Adds flat magical damage to every attack, which is strong with fast attacks.
+Brawler's Beat Stick|Cuts enemy healing by 40% whenever you deal damage, and builds damage and protections as a fight goes on.
+Breastplate of Valor|Physical protection with a large cooldown boost. Losing health shortens your cooldowns further.
+Chandra's Grace|Boosts your healing and shielding, and regularly tops up your weakest nearby ally.
+Chronos' Pendant|The most cooldown on any Intelligence item here, plus a second off your abilities every 10 seconds.
+Dagger of Frenzy|Press it before a fight for six attacks with extra speed and damage. A god kill resets it.
+Damaru|Echo repeats part of your ability damage, and each repeat speeds you up.
+Daybreak Gavel|Healing yourself with an ability powers up your next damaging one, so it fits gods who heal between hits.
+Deathbringer|Raises critical damage by 35%, so it comes after you have some critical chance.
+Demon Blade|Critical hits give you a burst of attack speed.
+Devourer's Gauntlet|Start it early. It stacks from minions and jungle monsters into Strength, lifesteal and penetration.
+Divine Ruin|Cuts enemy healing by 40%, and its chain lightning spreads that across a grouped team.
+Dominance|Gives your basic attacks 20% extra penetration, which holds up against tanks.
+Doom Orb|Minion and god kills build up to 40 extra Intelligence, so it favours fast clearing.
+Draconic Scale|Adapts to whichever damage type is hitting you, which suits long fights at the front.
+Dreamer's Idol|The biggest Intelligence item here. Its active adds 25% more and stops enemies moving you while you cast.
+Ethereal Staff|Ability hits steal health and mana from gods, so you get tougher while you deal damage.
+Eye of Erebus|Drops an eye that shoots, reveals and slows enemies, which is useful for holding a lane or objective.
+Eye of the Storm|High echo chance. Enough echoes open a storm on top of your target.
+Freya's Tears|Both protections and 20 Cooldown Rate, and it hardens as you lose health.
+Gauntlet of Thebes|One of the cheapest items. Stack it early from minions for a lot of health.
+Gem of Focus|Every ability you cast speeds you up, which helps you land the next one or get away.
+Gem of Isolation|Your damaging abilities slow, so the follow-up is easier to land.
+Genji's Guard|Magical protection with cooldown, and being hit by magical abilities takes more time off.
+Gladiator's Shield|Turns your protections into ability damage, so you still threaten while building tanky.
+Gluttonous Grimoire|Stores lifesteal healing as damage for your next attack.
+Golden Blade|Attacks hit everything near the target, which clears waves and camps quickly.
+Hastened Fatalis|Lets you keep moving while you attack, so targets struggle to get away.
+Heartseeker|Ability hits take a share of the target's maximum health, so it works on tanks and squishy gods.
+Heartwood Charm|Stores part of your ability healing and releases it to the whole team when you press it.
+Hide of the Nemean Lion|Reflects damage while active. Use it when a hard-hitting enemy commits to you.
+Hussar's Wings|Expensive, but it is a lot of health and protection, and you can't be slowed.
+Hydra's Lament|After each ability, your next basic attack hits much harder. Weave the two together.
+Jotunn's Revenge|Cheap cooldown and Strength that gets your combo back sooner. Kills and assists refund more.
+Kinetic Cuirass|Good against attackers. Taking hits charges a shockwave based on your health.
+Leviathan's Hide|Weakens gods who attack you and adds permanent health when you hit them.
+Lifebinder|Marks an enemy so the first ally to hit them gets a heal and a shield.
+Lotus Sickle|Buffing, healing or shielding an ally adds damage to their next attacks.
+Musashi's Dual Swords|Large critical chance, and critical hits speed you up.
+Mystical Mail|Burns everyone near you, which clears waves and punishes gods who dive in.
+Nimble Ring|Turns Intelligence into attack damage and attack speed, for builds that mix abilities and basics.
+Obsidian Shard|Best once enemies have protections. Your first ability gets another 20% penetration.
+Odysseus' Bow|The most attack speed on any one item here, with chain lightning every fourth hit.
+Omen Drum|Each echo makes later echoes stronger, so it grows during a long fight.
+Pendulum Blade|Press it after your combo to take 4 seconds off every cooldown, including your ultimate.
+Pharaoh's Curse|Its active slows enemies, weakens their shields and cuts their attack speed. Good into attack-based gods.
+Phoenix Feather|Heals you most when you are low and burns enemies close by.
+Polynomicon|After each ability, your next basic attack deals heavy magical damage.
+Prophetic Cloak|Buy it early so it can stack. It ends up giving protections and damage reduction.
+Qin's Blade|Attacks deal extra damage based on the target's health, so it is your answer to tanks.
+Rage|Kills and assists build critical chance, so it favours early momentum.
+Ragnarok's Wake|Lets you fly into a fight from up to 30 metres away and knock everyone up.
+Regrowth Striders|Healing yourself with an ability gives you a burst of speed.
+Riptalon|Penetration and lifesteal, with stronger attacks when you are below half health.
+Rod of Asclepius|Boosts your healing, most of all on allies who are nearly dead.
+Rod of Tahuti|Adds 25% to the Intelligence from your items, so it is worth more after you have a few.
+Runeforged Hammer|Stun or knock up a god, then attack them for bonus damage that scales with your protections.
+Shell of Rebuke|Upgrades Phantom Shell into a field that shields your team and reduces damage.
+Shield of the Phoenix|Ability hits on gods give back health and mana, so it rewards hitting several at once.
+Shifter's Shield|Adds damage while you are healthy and protections once you drop, so it suits trading.
+Shogun's Ofuda|Magical protection plus 20% attack speed for you and nearby allies.
+Silverbranch Bow|Every third hit fires extra homing arrows, and more attack speed means more arrows.
+Soul Gem|Every fourth ability hit does bonus damage and heals you and nearby allies.
+Soul Reaver|Abilities burn gods for a share of their health, so it matters more as they build up.
+Spear of Desolation|Early penetration and cooldown. Kills and assists bring your abilities back for the next target.
+Spear of the Magus|Marks gods you hit so your whole team deals 5% more damage to them.
+Sphere of Negation|Builds a magical shield over time, so you soak poke from mages.
+Staff of Myrddin|Press it to use one ability twice in a row.
+Stampede|A team speed boost that ignores slows. Use it to start a fight or leave one.
+Stone of Binding|Landing hard crowd control lowers the target's protections, so your team hits harder.
+Sundering Echo|Upgrades Sundering Arc. It bleeds enemies, cuts their healing and adds a share of all your item stats.
+Tekko-Kagi|Penetration and attack speed, and every ability you cast speeds you up.
+The Cosmic Horror|Echoes summon tentacles for extra magical damage. Good with abilities that hit often.
+The Crusher|Ability hits add damage over time, with more on repeat hits to one target.
+The Executioner|Attacks strip up to 28% of a god's protections, which helps your whole team.
+The Reaper|Kills and assists heal you, so you can move on to the next target.
+The World Stone|Takes 25% off your ultimate's cooldown, for gods whose ultimate decides fights.
+Titan's Bane|Best once enemies have protections. Your first ability gets another 20% penetration.
+Totem of Death|Echoes deal more to gods who are already hurt, so it finishes kills.
+Transcendence|Buy it early so it has time to stack. It turns mana into Strength for the rest of the game.
+Typhon's Heart|Farming and kills summon a monster that fights beside you and grows with your Intelligence.
+Tyrfing|Adds flat damage to every attack, which builds up while you stay on one god.
+Vital Amplifier|Healing yourself with an ability boosts your attack speed and attack damage.
+Void Stone|Lowers the magical protection of enemies near you, so your mage hits harder.
+Yogi's Necklace|A cheap block of health that keeps healing you, so you can stay in lane.
+Conduit Gem|Charges up between casts and adds true damage to your abilities.
+Bumba's Cudgel|After each ability, your next attack does extra true damage and trims cooldowns.
+Bluestone Pendant|Abilities burn the target, and burn harder if you hit again.
+Death's Toll|Basic attacks give back health and mana, so you can keep farming.
+Gilded Arrow|Marks minions for bonus gold, attack speed and mana when you land the kill.
+Leather Cowl|Lifesteal and attack speed, with more speed when a god is nearby.
+Sands of Time|Cooldown and mana, so you can cast freely.
+Selflessness|Protections and health, and it shields allies who get crowd controlled.
+Vampiric Shroud|Ability hits give back health and mana.
+War Flag|Speeds up and heals nearby allies as you clear waves together.
+Warrior's Axe|Trading with a god deals true damage and heals you, every 8 seconds.
+Aegis of Acceleration|Makes you immune to damage for 1.5 seconds. Use it on the hit that would kill you.
+Agility Relic|A short dash on a 20 second cooldown, the shortest of any relic.
+Blink Rune|Teleports you a short way to start a fight. It won't work just after taking or dealing damage.
+Phantom Shell|Shields you and nearby allies, and lets everyone walk through player-made walls.
+Purification Beads|Makes you immune to crowd control for 2 seconds.
+Sundering Arc|Bleeds nearby enemies and cuts their healing by 40% for 5 seconds.
+Circe's Hexstone|Its active turns you into a charging beast that is immune to crowd control and knocks up a god.
+Spirit Robe|Getting stunned or knocked up gives you a big burst of protections and some healing.
+Alchemist Coat|Using a potion protects you from abilities for 8 seconds, and it keeps giving you free potions.
+Ancile|Its active makes your next ability silence the god it hits for 1.5 seconds.
+Helm of Darkness|Its active hides you and lets you walk through walls for 7 seconds, to escape or set up a pick.
+Helm of Radiance|Physical protection that builds up as you take physical hits.
+Magi's Cloak|Blocks one stun or knock-up every 90 seconds.
+Necronomicon|Kills and assists stack a lot of Intelligence, but dying loses most of it.
+Oni Hunter's Garb|Reduces the damage you take when several enemies are near you.
+Spectral Armor|You take 30% less damage from critical hits, and nearby allies take 15% less.
+Stygian Anchor|Dealing damage cuts enemy healing by 40% and slows their attacks.
+Sun Beam Bow|Its active adds two extra shots to every attack, at the cost of mana.
+Toxic Blade|Your attacks cut enemy healing by 40% and slow their attack speed.
+Mantle of Discord|Protections against everything. When you drop below 40% health it stuns enemies next to you and buys you time to get out.
+Sanguine Lash|Slowly drains the health of enemies who stay close, and more so if you have lifesteal. Good for long fights up close.
+Xibalban Effigy|Use it to halve the damage you take for 4 seconds. That damage comes back afterwards, but it can't kill you.
