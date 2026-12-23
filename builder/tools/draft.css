@@ -1,0 +1,13 @@
+/* Draft (dr-), My gods (pool-) and Patch (mv-) tabs */
+#dr-nav{display:flex;gap:4px;height:44px;padding:0 12px;position:sticky;top:0;z-index:5;background:#16171a;color:#fff;border-bottom:1px solid #34363b}
+#dr-nav button{padding:0 14px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;border-top:3px solid transparent}#dr-nav [aria-pressed=true]{border-bottom-color:var(--a)}
+.app{min-height:calc(100vh - 44px)}aside{top:44px;height:calc(100vh - 44px)}
+#dr-view{padding:18px clamp(16px,3vw,36px) 28px;max-width:1100px}#dr-view h2{font-size:28px;margin-bottom:4px}#dr-view h3{margin:20px 0 8px}
+.dr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.dr-chips button,.dr-b{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-weight:600;font-size:14px}.dr-chips [aria-pressed=true],.dr-b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dr-five{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,96px));gap:8px}.dr-five button{text-align:center;font-size:13px;font-weight:600;line-height:1.2;padding:4px 0;border-radius:10px;align-self:start}.dr-five i{width:56px;margin:0 auto 4px}.dr-five small{display:block;color:var(--mute);font-weight:400;font-size:13px}.dr-five .plus i{border:2px dashed var(--mute);font:400 28px/52px Figtree,sans-serif;color:var(--mute)}
+.dr-l{list-style:none;margin:0;padding:0}.dr-l>li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.dr-l i{width:48px}.dr-l p{line-height:1.35}.dr-l p+p{font-size:15px}
+.dr-go{text-align:left;font-weight:700;min-height:24px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.dr-r{text-align:right}.dr-r b{font-size:20px;display:block;line-height:1.15}.dr-r button{font-size:13px;color:var(--mute);min-height:32px;padding:0 0 0 12px;text-decoration:underline}
+.dr-say{font-weight:600;margin-top:12px}.dr-foot{margin-top:18px;max-width:75ch}.dr-foot a{color:inherit}.dr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.pool-w{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 18px}.pool-w span{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.25}.pool-w i{width:32px;border-radius:6px}
+.mv-t{display:inline-block;background:var(--a);color:#16171a;border-radius:4px;padding:0 6px;font-size:13px;font-weight:600}
+@media(min-width:861px){#pool-add{display:none}}@media(max-width:860px){#dr-nav{padding:0 4px}#dr-nav button{padding:0 11px}aside{height:calc(100dvh - 44px)}}@media(max-width:620px){.dr-two{grid-template-columns:minmax(0,1fr)}}

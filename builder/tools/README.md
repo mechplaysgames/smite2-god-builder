@@ -12,6 +12,7 @@ Weekly refresh, or after a patch:
 What each file does (edit tools/page.html, never index.html):
 - build.py picks each build and its buy order. compile.py adds item details and the dates. match.py makes the Your match rules, matchup reasons and ability order.
 - art.py makes the icon sheets, cards.py the portraits, abil.py the ability icons. They only run when a god or item is added.
+- versus.py makes versus.json (matchup records, enemy strength, patch changes) for the Draft, My gods and Patch tabs, which live in draft.html, draft.css and draft.js. check_draft.py tests them.
 - pack.py puts the page and its data together. linux/site.py and linux/publish.py turn it into an app update.
 - The buy order counts which of two items sits first in recent inventories. Tested on builds it had not seen, it is right for 81% of pairs.
 - order.txt is an estimate. No public leveling stats were found on 22 December 2026.

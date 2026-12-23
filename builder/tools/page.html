@@ -57,7 +57,7 @@ details{margin-top:18px;font-size:14px;color:var(--mute)}summary{cursor:pointer;
 @media(max-width:860px){.app{display:block}aside{display:none;height:100dvh}.pick aside{display:flex}.pick main{display:none}#chg{display:block}#gods{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}#gods i{width:64px}#rf{grid-template-columns:repeat(6,auto)}#rf button{min-height:44px;font-size:13px}}
 @media(max-width:620px){#lv ol{grid-template-columns:repeat(2,minmax(0,1fr))}#strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;gap:8px 4px}#strip button{font-size:13px}#strip i{width:58px}.hero{grid-template-columns:112px minmax(0,1fr);align-items:start;padding-block:12px}#card{grid-row:1}#strip{grid-column:1/3}.who{gap:8px}.who h2{font-size:28px}.who button{padding:0 11px;font-size:14px}.nm p{font-size:14px;line-height:1.3}
 #item{grid-template-columns:56px minmax(0,1fr)}#item i{width:56px}#item .r{grid-column:2;text-align:start;max-width:none}#item .r b{font-size:18px;display:inline}.mu{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><div class="app" id="app">
+{{draft.css}}</style></head><body>{{draft.html}}<div class="app" id="app">
 <aside><div class="top"><h1 id="ttl">Smite 2 god builder</h1><button id="done" hidden>Done</button></div><input id="q" type="search" placeholder="Find a god" aria-label="Find a god" autocomplete="off">
 <div id="rf" role="group" aria-label="Role"></div><p class="m" id="ord"></p><div id="gods"></div><button id="fresh" hidden></button><button id="ontop" aria-pressed="false" hidden>Keep on top of the game</button></aside>
 <main><div class="hero"><div id="card"><img id="pic" alt="" width="400" height="600"></div><div class="who"><div class="nm"><h2 id="name">Loading builds</h2><p id="sum"></p></div><div id="roles" role="group" aria-label="Role for this god"></div>
@@ -73,7 +73,7 @@ details{margin-top:18px;font-size:14px;color:var(--mute)}summary{cursor:pointer;
 <p>Swaps come from what each item does and haven't been tested one by one.</p>
 <p>The win rates against other gods come from real games. The reasons beside them are worked out from both gods' abilities, so they are a likely explanation and not something the numbers prove. "May be luck" means the gap is small enough for that number of games to be chance.</p>
 <p>Match suggestions follow rules: heavy healing, three or more tanks, mostly one damage type, gods who dive, and lots of crowd control. They read each god's abilities and use items that players already buy on your god. The page can't see your game by itself, because no live match feed for Smite 2 was found. <span id="pics">A scoreboard picture is read by Claude on your own Claude account.</span></p>
-<p>Upgraded relic prices are from the <a href="https://wiki.smite2.com">Smite 2 wiki</a>. Fan project, not affiliated with Hi-Rez Studios. Game names, text and art belong to Hi-Rez Studios.</p></details></div></main></div>
+<p>Upgraded relic prices are from the <a href="https://wiki.smite2.com">Smite 2 wiki</a>. Fan project, not affiliated with Hi-Rez Studios. Game names, text and art belong to Hi-Rez Studios.</p></details></div><div id="dr-view" hidden></div></main></div>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>{
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-'),gold=n=>n.toLocaleString('en-US');
@@ -134,7 +134,7 @@ if(!foes.length){$('tips').innerHTML='';$('hint').textContent='Add the enemy god
 const w=plan().why,b=cur.bad.filter(x=>foes.includes(x[0])),g=cur.good.filter(x=>foes.includes(x[0]));
 $('hint').textContent=`Tap a god who is ahead to weigh them double.${foes.length<ROOM?` Add ${ROOM-foes.length} more for better advice.`:''}`;
 $('tips').innerHTML=(w.map(x=>`<li>${pic(x[0])}<p><b>${e(x[0])}</b> ${e(x[1])}</p></li>`).join('')||`<li><p>Nothing about this team calls for a change yet. Stick with the usual build.</p></li>`)+(b.length||g.length?`<li><p>${b.map(x=>`Be careful around ${e(x[0])}: ${e(cur.god)} wins ${x[1].toFixed(0)}% against them.`).concat(g.map(x=>`${e(x[0])} is a good matchup: you win ${x[1].toFixed(0)}%.`)).join(' ')}</p></li>`:'')}
-const mark=()=>document.querySelectorAll('#gods button').forEach(x=>x.setAttribute('aria-pressed',adding?foes.includes(x.dataset.g):x.dataset.g===cur?.god));
+const mark=()=>document.querySelectorAll('#gods button').forEach(x=>x.setAttribute('aria-pressed',hook?hook.has(x.dataset.g):adding?foes.includes(x.dataset.g):x.dataset.g===cur?.god));
 function add(on){adding=on;$('app').classList.toggle('add',on);$('app').classList.toggle('pick',on);$('ttl').textContent=on?'Who are you against?':'Smite 2 god builder';$('done').hidden=!on;$('q').value='';rf='All';gods();if(on)$('q').focus({preventScroll:true});else $('foes').scrollIntoView({block:'center'})}
 function foe(g){if(g===cur.god)return;if(foes.includes(g)){foes=foes.filter(x=>x!==g);fed.delete(g)}else if(foes.length<ROOM)foes=[...foes,g];sit=-1;sel=Math.min(sel,7);build();if(foes.length===ROOM)add(false);else{if($('q').value){$('q').value='';gods()}else mark()}}
 function gods(){const q=$('q').value.trim().toLowerCase();let l=rf==='All'?[...new Set(B.map(b=>b.god))].sort().map(g=>B.find(b=>b.god===g)):B.filter(b=>b.role===rf).sort((x,y)=>y.lb-x.lb);
@@ -183,8 +183,8 @@ $('app').classList.remove('pick');const h=slug(b.god+' '+b.role);if(push)history
 $('pic').onload=()=>$('pic').style.opacity=1;
 const find=h=>B.find(b=>slug(b.god+' '+b.role)===h),pick=(g,r)=>show(B.find(b=>b.god===g&&b.role===r)||B.find(b=>b.god===g),1);
 const on=(id,k,f)=>$(id).addEventListener('click',v=>{const b=v.target.closest('button');if(b&&b.dataset[k]!==undefined)f(b.dataset[k])});
-on('gods','g',g=>{if(adding)return foe(g);pick(g,rf);scrollTo(0,0)});on('foes','add',()=>add(true));on('foes','fed',g=>{fed.has(g)?fed.delete(g):fed.add(g);build();keep('foes',`[data-fed="${CSS.escape(g)}"]`)});on('foes','out',foe);on('mu','g',g=>{pick(g);scrollTo(0,0)});on('roles','r',r=>pick(cur.god,r));on('rf','f',r=>{rf=r;gods();$('gods').scrollTop=0});
-$('done').onclick=()=>add(false);$('clear').onclick=()=>{foes=[];fed.clear();own.clear();note('');build()};
+on('gods','g',g=>{if(hook)return hook.tap(g);if(adding)return foe(g);pick(g,rf);scrollTo(0,0)});on('foes','add',()=>add(true));on('foes','fed',g=>{fed.has(g)?fed.delete(g):fed.add(g);build();keep('foes',`[data-fed="${CSS.escape(g)}"]`)});on('foes','out',foe);on('mu','g',g=>{pick(g);scrollTo(0,0)});on('roles','r',r=>pick(cur.god,r));on('rf','f',r=>{rf=r;gods();$('gods').scrollTop=0});
+$('done').onclick=()=>hook?shut():add(false);$('clear').onclick=()=>{foes=[];fed.clear();own.clear();note('');build()};
 $('item').addEventListener('click',v=>{if(v.target.id!=='have')return;const n=list()[sel].n;own.has(n)?own.delete(n):own.add(n);sit=-1;const l=list(),j=own.has(n)?l.findIndex((q,i)=>i<7&&!own.has(q.n)):l.findIndex(q=>q.n===n);sel=j<0?sel:j;build();$('have')?.focus({preventScroll:true})});
 const note=t=>{$('note').textContent=t;$('note').hidden=!t};
 const keep=(id,q)=>$(id).querySelector(q)?.focus({preventScroll:true});
@@ -229,8 +229,9 @@ if(window.builderApp){$('pics').textContent='Reading a scoreboard picture needs 
 const f=$('fresh');builderApp.onUpdate?.(u=>{f.hidden=false;f.textContent=u.app?'Get the new app version':`Update now${u.notes?': '+u.notes:''}`;f.onclick=()=>builderApp.useUpdate()});
 builderApp.version?.().then(v=>{$('pics').textContent+=` This is app version ${v.app} with builds version ${v.builds}. New versions arrive by themselves.`});
 queueMicrotask(()=>{if($('strip').children.length===8)builderApp.loaded?.()})}
-// draw at once; what a republish saved (search, role, open picker) is applied when it arrives
+{{draft.js}}// draw at once; what a republish saved (search, role, open picker) is applied when it arrives
 const first=find(location.hash.slice(1))||find(store('smite2-last'));show(first||find('zeus-mid')||B[0]);gods();if(!first)$('app').classList.add('pick');
-const back=d=>{if(!d?.rf)return;$('q').value=d.q||'';rf=d.rf;gods();if(d.foes){foes=d.foes;fed=new Set(d.fed);own=new Set(d.own);build()}$('app').classList.toggle('pick',!!d.p)},hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,rf,p:!adding&&$('app').classList.contains('pick'),foes,fed:[...fed],own:[...own]}));hot?.ready?hot.ready(back):back(hot?.data);
-}</script></body></html>
+const back=d=>{if(!d?.rf)return;$('q').value=d.q||'';rf=d.rf;gods();if(d.foes){foes=d.foes;fed=new Set(d.fed);own=new Set(d.own);build()}if(d.dr){dr.foes=d.dr;dr.gone=new Set(d.gone);addEventListener('DOMContentLoaded',()=>go(d.tab));if(document.readyState!=='loading')go(d.tab)}$('app').classList.toggle('pick',!!d.p)},hot=window.claude?.hot;
+hot?.snapshot?.(()=>({q:$('q').value,rf,p:!adding&&$('app').classList.contains('pick'),foes,fed:[...fed],own:[...own],dr:dr.foes,gone:[...dr.gone],tab}));hot?.ready?hot.ready(back):back(hot?.data);
+}</script>
+<script type="application/json" id="vs">{{VERSUS}}</script></body></html>

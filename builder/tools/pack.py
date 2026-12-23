@@ -23,7 +23,8 @@ cards=Image.new('RGB',(10*20,10*30))
 for i,n in enumerate(g):
     s=re.sub(r'[^a-z0-9]+','-',n.lower());cards.paste(Image.open(f'{P}/cards/{s}.webp').convert('RGB').resize((20,30),Image.LANCZOS),(i%10*20,i//10*30))
 h=open(f'{P}/tools/page.html').read()
+for k in('draft.css','draft.html','draft.js'): assert h.count('{{'+k+'}}')==1,k;h=h.replace('{{'+k+'}}',open(f'{P}/tools/{k}').read()) # the Draft, My gods and Patch tabs
 for k,v in J('scope.json').items(): assert '{{'+k+'}}' in h,k;h=h.replace('{{'+k+'}}',v)
-for k,v in(('{{DATA}}',data),('{{TINY_GODS}}',tiny('gods.webp',10,28)),('{{TINY_ITEMS}}',tiny('items.webp',12,28)),('{{TINY_CARDS}}',uri(cards,45))):
+for k,v in(('{{DATA}}',data),('{{VERSUS}}',open(f'{P}/versus.json').read()),('{{TINY_GODS}}',tiny('gods.webp',10,28)),('{{TINY_ITEMS}}',tiny('items.webp',12,28)),('{{TINY_CARDS}}',uri(cards,45))):
     assert h.count(k)==1,k;h=h.replace(k,v)
 open(f'{P}/index.html','w').write(h);print('index.html',len(h)//1000,'KB, data',len(data)//1000,'KB')
