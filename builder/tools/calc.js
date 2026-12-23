@@ -9,10 +9,10 @@ const data=()=>D??=JSON.parse($('calc').textContent),usual=l=>clamp(Math.round((
 // ability ranks at a level: ultimate at 5, 9, 13, 17 and 20, one point in each other ability first, then the page's own leveling order
 function ranks(god,lv){const o=[...LV[god][1]].map(Number),r=[0,0,0,0,0];for(let l=1;l<=lv;l++){if([5,9,13,17,20].includes(l)){r[4]++;continue}
 const k=o.find(k=>!r[k]&&l<=3)||o.find(k=>r[k]<5&&l>=2*r[k]+1);if(k)r[k]++;else{const q=o.find(k=>r[k]<5);if(q)r[q]++}}return r}
-// everything a god has at a level with these items. plain: an item to count without its penetration
-function stats(god,lv,items,plain){const[kind,far,lean,b]=data().gods[god],up=lv>=20,g=(i)=>b[2*i]+(b[2*i+1]-b[2*i])*(lv-1)/19,s={S:0,I:0,A:0,H:0,N:0,P:0,M:0,C:0,L:0,D:0,E:0,'%':0,F:0},fx=[],skip=[],ad=[];let all=0;
-for(const n0 of items){const n=up&&I[n0]?.up&&data().items[I[n0].up]?I[n0].up:n0,x=data().items[n];if(!x)continue;for(const k in x[0])if(n0!==plain||k!=='%'&&k!=='F')s[k]+=x[0][k];
-for(const f of x[1]){const k=f[0];if(f.at(-1)==='full'&&lv<FULL||n0===plain&&PEN.includes(k))continue;if(k==='adapt')ad.push(f);else if(k==='all')all+=f[1];else if(k==='skip')skip.push(n);
+// everything a god has at a level with these items
+function stats(god,lv,items){const[kind,far,lean,b]=data().gods[god],up=lv>=20,g=(i)=>b[2*i]+(b[2*i+1]-b[2*i])*(lv-1)/19,s={S:0,I:0,A:0,H:0,N:0,P:0,M:0,C:0,L:0,D:0,E:0,'%':0,F:0},fx=[],skip=[],ad=[];let all=0;
+for(const n0 of items){const n=up&&I[n0]?.up&&data().items[I[n0].up]?I[n0].up:n0,x=data().items[n];if(!x)continue;for(const k in x[0])s[k]+=x[0][k];
+for(const f of x[1]){const k=f[0];if(f.at(-1)==='full'&&lv<FULL)continue;if(k==='adapt')ad.push(f);else if(k==='all')all+=f[1];else if(k==='skip')skip.push(n);
 else if(k==='str')s.S+=f[1];else if(k==='pen')s.F+=f[1];else if(k==='hp')s.H+=f[1];else if(k==='pp')s.P+=f[1];else if(k==='mp')s.M+=f[1];else if(k==='mana')s.N+=f[1];else fx.push([...f,n])}}
 const way=s.S===s.I?lean:s.S>s.I?'S':'I';for(const f of ad)s[way]+=f[way==='S'?1:2];
 if(all)for(const k in s)s[k]*=1+all/100;
@@ -53,10 +53,8 @@ const kindName={P:'physical',M:'magical'},r0=n=>gold(Math.round(n));
 function swaps(a,v,steps,base,def){const names=mine(count(side.me)),have=new Set(names),lock=new Set([names[0],...own]),pool=new Set(),me=def?v:a,b0=build(cur.god,cur.role),tank=b0.tank;
 for(const b of B){if(b.role!==cur.role&&!def)continue;if(!def&&data().gods[b.god][2]!==data().gods[cur.god][2])continue;for(const c of b.core)if(!have.has(c[0]))pool.add(c[0])}
 const res=[],idx=names.map((n,i)=>i).filter(i=>i&&!lock.has(names[i]));
-for(const n of pool){const x=data().items[n];if(!x)continue;const pen=x[0]['%']||x[0].F||x[1].some(f=>PEN.includes(f[0]));if(def?!(x[0].H||x[0].P||x[0].M):!(pen||x[0].S||x[0].I||x[0].A||x[1].some(f=>f[0]==='adapt')))continue;
-let best=null;for(const i of idx){const l=[...names];l[i]=n;const m=stats(cur.god,side.me.lv,l),q=def?run(a,m,steps):run(m,v,steps),g=def?base.dealt/v.hp-q.dealt/m.hp:q.dealt-base.dealt;if(!best||g>best.g)best={n,out:names[i],g,q,m,l}}
-// it counts as a penetration item only if penetration brings at least half of what the item adds over an empty slot
-if(best){if(pen&&!def){const none=run(stats(cur.god,side.me.lv,best.l.filter(q=>q!==n)),v,steps).dealt,p=run(stats(cur.god,side.me.lv,best.l,n),v,steps).dealt;best.pen=best.q.dealt-p>=p-none}res.push(best)}}
+for(const n of pool){const x=data().items[n];if(!x)continue;const pen=x[0]['%']>=10||x[0].F>=10||x[1].some(f=>PEN.includes(f[0])&&f.at(-1)!=='full');if(def?!(x[0].H||x[0].P||x[0].M):!(pen||x[0].S||x[0].I||x[0].A||x[1].some(f=>f[0]==='adapt')))continue;
+let best=null;for(const i of idx){const l=[...names];l[i]=n;const m=stats(cur.god,side.me.lv,l),q=def?run(a,m,steps):run(m,v,steps),g=def?base.dealt/v.hp-q.dealt/m.hp:q.dealt-base.dealt;if(!best||g>best.g)best={n,out:names[i],g,q,m,pen:!!pen}}if(best)res.push(best)}
 return res.sort((x,y)=>y.g-x.g)}
 const step=(id,label,v)=>`<span class="dc-n"><button data-dc="${id}-" aria-label="Lower ${label}">&minus;</button><b>${label} ${v}</b><button data-dc="${id}+" aria-label="Raise ${label}">+</button></span>`;
 const icon=(g,k)=>`<i class="s ab" style="background-image:url(ab/${slug(g)}.webp);background-position:${(Math.min(4,k)-1)/3*100}% 0"></i>`;
@@ -70,8 +68,8 @@ const sw=swaps(a,v,steps,x,flip),pen=sw.find(s=>s.pen&&s.g>0),pow=sw.find(s=>!s.
 let tips='';
 if(!count(side.me))tips='<p class="m">Raise your items to compare swaps.</p>';
 else if(flip){const l=sw.filter(s=>s.g>.004).slice(0,3);tips=l.length?`<p><b>To live longer against ${e(foe)}</b></p><ul class="dc-sw">${l.map(s=>li(s,`instead of ${e(s.out)}: this combo takes ${Math.round(s.q.dealt/s.m.hp*100)}% of your health, not ${Math.round(x.dealt/v.hp*100)}%.`)).join('')}</ul>`:'<p class="m">No single swap makes you noticeably harder to kill here.</p>'}
-else{const say=!pen&&!pow?'No single swap adds damage to this combo.':!pow||pen&&pen.g>pow.g*1.05?`Penetration beats more power against ${e(foe)} here.`:!pen||pow.g>pen.g*1.05?`More power beats penetration against ${e(foe)} here.`:`Penetration and more power add about the same against ${e(foe)}.`;
-tips=`<p><b>${say}</b></p><ul class="dc-sw">${pen?li(pen,`adds ${r0(pen.g)} damage instead of ${e(pen.out)}. The best penetration swap.`):''}${pow?li(pow,`adds ${r0(pow.g)} damage instead of ${e(pow.out)}. The best power swap.`):''}</ul>`}
+else{const say=!pen&&!pow?'No single swap adds damage to this combo.':!pow||pen&&pen.g>pow.g*1.05?`An item with penetration adds the most against ${e(foe)}.`:!pen||pow.g>pen.g*1.05?`An item with little or no penetration adds the most against ${e(foe)}.`:`Penetration items and other items add about the same against ${e(foe)}.`;
+tips=`<p><b>${say}</b></p><ul class="dc-sw">${pen?li(pen,`adds ${r0(pen.g)} damage instead of ${e(pen.out)}. The best with penetration.`):''}${pow?li(pow,`adds ${r0(pow.g)} damage instead of ${e(pow.out)}. The best with little or none.`):''}</ul>`}
 const nc=[...new Set([...a.skip,...v.skip])],guess=abil(a.god).some((p,i)=>steps.includes(i)&&p[3].some(z=>z[4]));
 const focus=document.activeElement?.dataset?.dc,parts=!!$('dc-hits')?.open;
 $('dc-in').innerHTML=`<div class="dc-top"><button data-dc="you" aria-pressed="${you}">You hit them</button><button data-dc="they" aria-pressed="${flip}">They hit you</button><select id="dc-foe" aria-label="Enemy god">${foes.length?`<optgroup label="Your match">${foes.map(g=>`<option${g===foe?' selected':''}>${e(g)}</option>`).join('')}</optgroup>`:''}<optgroup label="All gods">${others.filter(g=>!foes.includes(g)).map(g=>`<option${g===foe?' selected':''}>${e(g)}</option>`).join('')}</optgroup></select></div>
