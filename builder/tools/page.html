@@ -41,7 +41,8 @@ i.g{background-image:url(gods.webp),url({{TINY_GODS}});background-size:1000%}i.t
 .body{padding:16px clamp(16px,3vw,36px) 28px;max-width:1100px}
 #item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line);min-height:104px}
 #item i{width:72px}#item b{font-size:19px}#item .r{text-align:right;max-width:190px}#item .r b{font-size:24px;display:block;line-height:1.1}
-section{padding-top:16px}
+section{padding-top:16px}.fold{margin:0;font-size:16px;color:var(--ink)}.fold>summary{color:var(--ink);font:400 20px/1.2 Marcellus,Georgia,serif}.fold>summary small{font:14px Figtree,system-ui,sans-serif;color:var(--mute);margin-left:6px}
+@media(min-width:1100px){.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}.duo #lv ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px}.top h3,.top h1{margin:0;flex:1 1 auto}.top button,#have{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-weight:600;font-size:14px}#shot,#done{background:var(--ink);color:var(--bg);border-color:var(--ink)}#have{margin-top:8px}#have[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 [hidden]{display:none!important}aside .top{margin:0;min-height:24px}.add aside{box-shadow:inset 0 0 0 4px var(--a)}#note{padding:8px 12px;border-radius:6px;background:var(--side);margin-bottom:10px;font-size:15px}
 #foes{display:grid;grid-template-columns:repeat(5,minmax(0,96px));gap:8px;margin-bottom:8px}#foes>div{position:relative}#foes button:first-child{display:block;width:100%;text-align:center;font-size:13px;font-weight:600;line-height:1.2;border-radius:10px;padding:4px 0}#foes i{width:56px;margin:0 auto 4px}#foes span,#foes small{display:block}#foes small{color:var(--mute);font-weight:400;font-size:13px}
@@ -74,12 +75,13 @@ details{margin-top:18px;font-size:14px;color:var(--mute)}summary{cursor:pointer;
 <div class="act"><button id="chg">Change god</button><button id="fav" aria-pressed="false">Pin</button><button id="copy" aria-label="Copy build as text">Copy</button></div></div>
 <div id="strip"></div></div>
 <div class="body"><div id="item" aria-live="polite"></div>
-<section id="gp"><div class="top"><h3>What to buy now</h3><label>Your gold <input id="gp-in" type="number" inputmode="numeric" min="0" max="99999" step="50" autocomplete="off"></label></div><div id="gp-out" aria-live="polite"></div></section>
-<section id="lv"></section>
-<section><div class="top"><h3>Your match</h3><button id="shot" hidden>Read my scoreboard</button><button id="clear" hidden>New match</button><input id="file" type="file" accept="image/*" hidden></div><p id="note" aria-live="polite" hidden></p><div id="foes"></div><p id="hint" class="m"></p><ul id="tips" aria-live="polite"></ul><div id="sit"></div><p id="say" class="m" aria-live="polite"></p></section>
+<div class="duo"><section id="gp"><div class="top"><h3>What to buy now</h3><label>Your gold <input id="gp-in" type="number" inputmode="numeric" min="0" max="99999" step="50" autocomplete="off"></label></div><div id="gp-out" aria-live="polite"></div></section>
+<section id="lv"></section></div>
+<div class="duo"><section><div class="top"><h3>Your match</h3><button id="shot" hidden>Read my scoreboard</button><button id="clear" hidden>New match</button><input id="file" type="file" accept="image/*" hidden></div><p id="note" aria-live="polite" hidden></p><div id="foes"></div><p id="hint" class="m"></p><ul id="tips" aria-live="polite"></ul><div id="sit"></div><p id="say" class="m" aria-live="polite"></p></section>
 <section id="ln"><h3>Lane plan</h3><p class="m" id="ln-ask"></p><div id="ln-pick"></div><select id="ln-more" aria-label="Pick another god"></select><div id="ln-out" aria-live="polite"></div></section>
+</div>
 <section><details id="dc"><summary>Can you kill them?<small>Damage calculator</small></summary><div id="dc-in"></div></details></section>
-<section><div class="mu" id="mu"></div></section>
+<section id="pg"><details id="past" class="fold"><summary>Past games<small id="past-s"></small></summary><div class="mu" id="mu"></div></details></section>
 <details><summary>About these numbers</summary>
 <p><a href="https://smitebrain.com">Stats by smitebrain</a>, from ranked Conquest at Obsidian rank and above, {{from}} to {{to}} (Open Betas {{patches}}). The latest patch, Open Beta {{latest}}, came out on {{latestDay}}, so items it changed may not have settled yet.</p>
 <p>Each build starts from what players buy most, then leans towards items that win more than expected. The buy order comes from which item sits first in players' inventories, because purchase times aren't recorded. Slots fill as items are bought, and this method gets the order right for about 8 in 10 pairs of items. Late items look better than they are, since players who are winning can afford them. The leveling order is an estimate from what each rank of an ability adds, since no public leveling stats were found.</p>
@@ -184,13 +186,13 @@ if(w.far&&w.role==='Carry'&&l.far&&l.role!=='Carry')on(1.6,`${W}'s basic attacks
 if(a.B)on(1.7,`${a.B} soaks up part of ${L}'s damage.`,'block');
 return out.sort((x,y)=>y[0]-x[0])}
 function reason(W,L){const l=edge(W,L);if(!l.length)return'Nothing in either god\'s abilities clearly explains this one.';const s=l.find(x=>x[2]!==l[0][2]&&x[0]>=3);return l[0][1]+(s?' '+s[1]:'')}
-const M=(h,l,win)=>l.length?`<div><h3>${h}</h3><ul>${l.map(x=>`<li><button data-g="${e(x[0])}" title="See ${e(x[0])}'s build">${face(x[0])}</button><div><p><b>${e(x[0])}</b> <span class="m">won ${x[1].toFixed(0)}% of ${gold(x[2])} games</span></p><p>${e(win?reason(cur.god,x[0]):reason(x[0],cur.god))}</p></div></li>`).join('')}</ul></div>`:'';
+const M=(h,l,win)=>l.length?`<div><h3>${h}</h3><ul>${l.map(x=>`<li><button data-g="${e(x[0])}" title="See ${e(x[0])}'s build">${face(x[0])}</button><div><p><b>${e(x[0])}</b> <span class="m">${e(cur.god)} won ${x[1].toFixed(0)}% of ${gold(x[2])} games</span></p><p>${e(win?reason(cur.god,x[0]):reason(x[0],cur.god))}</p></div></li>`).join('')}</ul></div>`:'';
 function show(b,push){if(b!==cur){sit=-1;sel=1;own.clear();foes=foes.filter(g=>g!==b.god)}cur=b;document.documentElement.style.setProperty('--g',ground[b.pantheon]||'#1746b8');
 const src=card(b.god),im=$('pic'),n=A.gods.names.indexOf(b.god);if(im.getAttribute('src')!==src){$('card').style.backgroundPosition=`${n%10/9*100}% ${Math.floor(n/10)/9*100}%`;im.style.opacity=0;im.src=src;im.alt=`${b.god} portrait`;if(im.complete&&im.naturalWidth)im.style.opacity=1}$('name').textContent=b.god;$('sum').textContent=`${b.role} wins ${b.wr.toFixed(1)}% of ${gold(b.n)} games${b.n<200?'. Small sample, so treat this build as a hint':''}${b.aspect?`. ${b.aspect[1]}% use ${b.aspect[0]}`:''}`;
 $('roles').innerHTML=B.filter(x=>x.god===b.god).map(x=>`<button data-r="${e(x.role)}" aria-pressed="${x===b}">${e(x.role)}</button>`).join('');
 const[an,ao,aw]=LV[b.god],ic=k=>`<i class="s ab" style="background-image:url(ab/${slug(b.god)}.webp);background-position:${(k-1)/3*100}% 0"></i>`;
 $('lv').innerHTML=`<h3>Ability order</h3><ol>${[...ao].map((k,i)=>`<li>${ic(+k)}<p><b>${e(an[k-1])}</b><span class="m">${['Max first','Max second','Max last'][i]}</span></p></li>`).join('')}<li>${ic(4)}<p><b>${e(an[3])}</b><span class="m">Whenever it's ready</span></p></li></ol><p class="m">Put a point in each ability early, then max them in this order. ${e(aw)} The order is an estimate, because no public leveling stats were found.</p>`;
-$('mu').innerHTML=M(e(b.god)+' lost most to',b.bad,false)+M(e(b.god)+' won most against',b.good,true)+(b.bad.length+b.good.length?'<p class="m" style="grid-column:1/-1">These are past results, mostly down to chance. They don\'t predict your next game, but the ability notes are worth knowing.</p>':'');
+$('pg').hidden=!(b.bad.length+b.good.length);$('past-s').textContent=`Who ${b.god} won and lost against`;$('mu').innerHTML=M(e(b.god)+' lost most to',b.bad,false)+M(e(b.god)+' won most against',b.good,true)+(b.bad.length+b.good.length?'<p class="m" style="grid-column:1/-1">These are past results, mostly down to chance. They don\'t predict your next game, but the ability notes are worth knowing.</p>':'');
 const p=pins.includes(b.god);$('fav').textContent=p?'Pinned':'Pin';$('fav').setAttribute('aria-pressed',p);build();
 mark();
 $('app').classList.remove('pick');const h=slug(b.god+' '+b.role);if(push)history.replaceState(null,'','#'+h);store('smite2-last',h)}
