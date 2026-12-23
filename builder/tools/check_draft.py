@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 JS=r'''()=>{const o=[],q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],R=['Solo','Jungle','Mid','Carry','Support'];let n=0,seed=7;const rnd=k=>(seed=(seed*16807)%2147483647)%k;
 const chk=t=>{n++;const x=q('#dr-view').innerText;if(/undefined|NaN|null|Infinity|\{\{/.test(x)||document.documentElement.scrollWidth>390||all('#dr-view i.s').some(i=>i.style.backgroundImage==='none'))o.push(t)};
 const G=all('#gods button').map(b=>b.dataset.g),tap=g=>q(`#gods [data-g="${CSS.escape(g)}"]`).click(),role=r=>q(`#dr-view .dr-chips [data-role=${r}]`).click(),tab=t=>q(`[data-tab=${t}]`).click();
-tab('patch');for(const r of['All',...R]){role(r);chk('patch '+r)}
+tab('patch');chk('patch');if(q('#dr-view .dr-chips'))for(const r of['All',...R]){role(r);chk('patch '+r)}
 tab('pool');for(const g of G){tap(g);for(const r of R){role(r);chk('pool '+r+' '+g)}tap(g)}tap('Agni');tap('Zeus');
 tab('draft');for(let i=0;i<40;i++){const t=[];while(t.length<5){const g=G[rnd(G.length)];if(!t.includes(g))t.push(g)}t.forEach(tap);if(i%2)q('[data-past]').click();
 for(const r of R){role(r);chk('draft '+r+' '+t);if(all('#dr-view .dr-l>li').length<4)o.push('few picks '+r+' '+t)}
