@@ -14,6 +14,9 @@ What each file does (edit tools/page.html, never index.html):
 - art.py makes the icon sheets, cards.py the portraits, abil.py the ability icons. They only run when a god or item is added.
 - pack.py puts the page and its data together. linux/site.py and linux/publish.py turn it into an app update.
 - The buy order counts which of two items sits first in recent inventories. Tested on builds it had not seen, it is right for 81% of pairs.
+- calc.py makes calc.json for the damage calculator (calc.js, calc.css) from the same gods and items downloads. Run it before pack.py: python3 -I tools/calc.py <api dir> <page dir>
+  calc-hits.txt: how often each part of an ability hits, with guesses marked. calc-items.txt: what item effects add. calc.py prints a "needs a line in" message when a patch changes the words either one depends on.
+  calc-check.py <page dir> <screenshot dir> checks its math against sums worked out by hand and opens it for every build.
 - order.txt is an estimate. No public leveling stats were found on 22 December 2026.
 
 A change to main.js, preload.js or update.js needs a new AppImage: raise the version in linux/package.json, then bash linux/build.sh <work dir>. D approves each build.

@@ -1,0 +1,161 @@
+# How often each part of an ability hits one god when all of it lands. god|slot|hits for each damage number in the ability's text, in order.
+# An ability that isn't here hits once per number, or as often as "every Xs for Ys" says. 0: off until the reader adds it (minions only, an alternative, or it needs a setup).
+# x: not a damage number. ~: a guess, shown as one. No mark: from the ability's text or the Smite 2 wiki. +: damage the text leaves out (T: % of max health, C: % of current health).
+# A star after the slot means the god's other stance.
+Agni|1|1 1
+Ah Puch|2|1 0
+Ah Puch|3|4 0
+Ah Puch|4|12
+Aladdin|1|0 1 0
+Aladdin|2|1 0
+Aladdin|3|1 0
+Amaterasu|4|3
+Anhur|4|3~ 1
+Anubis|1|12
+Anubis|3|4
+Anubis|4|1 24
+Aphrodite|3|7
+Ares|1|1 4~
+Ares|3|6~ +M 1/1/2/2/3%T 6~
+Artemis|1|3~
+Artio|3|5
+Artio|1*|2
+Artio|2*|1
+Athena|3|1 1
+Atlas|1|1 0
+Atlas|3|0
+Atlas|4|4~ 1
+Bacchus|3|4
+Baron Samedi|1|1 x
+Baron Samedi|4|1 4~
+Bastet|3|1 3~
+Bastet|4|3
+Cabrakan|2|1 0
+Cabrakan|3|4~ 1
+Cerberus|2|6~
+Cernunnos|2|1 10
+Chaac|2|1 1
+Chiron|2|1 x
+Chiron|4|3
+Cu Chulainn|2|6~
+Cu Chulainn|2*|6~
+Da Ji|1|1 3
+Da Ji|2|4
+Da Ji|4|1 1 4~
+Danzaburou|4|1 1
+Discordia|1|1 1 0
+Discordia|2|1 0
+Eset|1|4
+Fenrir|3|4~ 0
+Ganesha|3|0
+Ganesha|4|1 1~
+Geb|1|1 0
+Geb|4|1 +M 15%C 1
+Gilgamesh|2|1 0 1
+Gilgamesh|4|1 4~ 1
+Guan Yu|3|10
+Guan Yu|4|3~
+Hachiman|1|4 x
+Hades|4|8
+Hecate|1|1 0
+Hecate|2|1 x
+Heimdallr|2|6~ 1 1
+Heimdallr|4|1 0 2
+Hou Yi|4|9
+Hun Batz|1|1 x
+Hun Batz|4|8~
+Ishtar|2|2~
+Ishtar|4|2~
+Ix Chel|4|15
+Izanami|1|0
+Janus|1|1
+Janus|2|1 0
+Janus|4|x 1
+Jing Wei|1|1 3~
+Jormungandr|1|1 4~
+Kali|2|3 6
+Kali|3|1 x
+Kali|4|16
+Khepri|2|4~
+Kukulkan|3|x +M 12/19/26/33/40+20%I 6
+Kumbhakarna|1|1 0
+Kuzenbo|3|1
+Kuzenbo|4|1 3
+Loki|1|4
+Loki|2|4~
+Loki|3|5 1
+Maman Brigitte|1|6~ 1
+Maman Brigitte|2|1 0
+Maman Brigitte|3|1 3~
+Medusa|1|3 +P 2%T 1
+Mercury|3|1 4~
+Merlin|1|1 3~
+Merlin|1*Fire Stance|8 4
+Merlin|2*Fire Stance|12
+Merlin|1*Ice Stance|1 x
+Merlin|2*Ice Stance|8
+Mordred|3|1 2~
+Mordred|4|1 3~
+Mordred|5|1 3~
+Morgan Le Fay|3|1 4~ 1 0
+Morgan Le Fay|4|1 3
+Ne Zha|1|1 0 x 0
+Ne Zha|4|1 3 1
+Nemesis|1|2
+Nemesis|2|0 1
+Nemesis|3|x x
+Nike|1|2
+Nike|2|0 1
+Nox|1|0 4
+Nox|3|1 0
+Nox|4|1 5
+Nu Wa|1|1 +M 10/20/30/40/50+15%I 3~
+Nut|1|0
+Nut|2|1 0
+Nut|3|1 x
+Odin|2|x 3~ +P 100/155/210/265/320+40%S+50%I 1
+Odin|3|2 1
+Osiris|1|1 x
+Pele|1|1 2~
+Pele|2|1 0
+Pele|3|4~ 0
+Pele|4|1 0
+Poseidon|3|6
+Poseidon|4|0 1
+Princess Bari|1|1 0
+Princess Bari|2|1 x
+Princess Bari|4|2 1
+Princess Bari|1*|1 0 x
+Princess Bari|2*|1 x x
+Princess Bari|3*|1 x
+Ra|3|6
+Rama|4|+P 212.5/280.5/348.5/416.5/484.5+63.75%S 3
+Ratatoskr|2|4 0
+Ratatoskr|3|1~ 0 0
+Ravana|4|1 x
+Scylla|2|1 x
+Sol|1|4~
+Sol|2|2
+Sol|3|2~ 1
+Sol|4|3~
+Sun Wukong|1|1 0
+Sun Wukong|2|1 0
+Sun Wukong|3|0 1
+Susano|3|6
+Susano|4|4~ 1
+Sylvanus|2|5~
+Sylvanus|4|6
+Achilles|1|1 x x
+Thor|1|3 x x
+Thor|3|2 1
+Tsukuyomi|2|2 1
+Tsukuyomi|3|1 0
+Tsukuyomi|4|4 4~
+Vulcan|2|4~
+Xbalanque|2|1 4~
+Xing Tian|2|1 1
+Xing Tian|3|2
+Xing Tian|4|5
+Yemoja|1|2 1
+Zeus|3|3
+Zeus|4|5

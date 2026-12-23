@@ -1,0 +1,95 @@
+# What an item adds in the damage calculator. item|words to find in its description (# is a number)|effects, with $1, $2 for the numbers found.
+# If a patch changes the words, calc.py says so and leaves the effect out. Numbers that change are picked up by themselves.
+# ability / attack: extra damage on each ability used or attack. next: on the attack after an ability. once: one time per fight. every3: on every third attack.
+# Damage is type (P, M, T for true) then a sum. %S Strength, %I Intelligence, %A Attack Damage, %Q item protections, %T their max health, %C their current health, %B their health without items, %E their health from items, L per level.
+# full: only from level 15, when stacking items are taken as full. item|-|: has an effect on damage that is not counted.
+Rod of Tahuti|equal to #% of your Intelligence from items|pctint $1
+Book of Thoth|equal to #% of Mana.*Max # Stacks.*Mana Infusion Stack: \+# Mana.*equal to #% of Mana.*\+# Penetration.*\+# Mana|manaint $1; full mana $2*$3+$6; full manaint $4; full pen $5
+Transcendence|equal to #% of Mana.*Max # Stacks.*Mana Infusion Stack: \+# Mana.*\+# Penetration.*\+# Mana|manastr $1; full mana $2*$3+$5; full pen $4
+Devourer's Gauntlet|grants: • \+# Strength.*At # Stacks.*\+# Strength.*\+# Penetration|full str $1*$2+$3; full pen $4
+Gauntlet of Thebes|grants \+# Max Health \(max # Stacks\).*\+# Max Health • \+# Physical|full hp $1*$2+$3; full pp $4; full mp $4
+Prophetic Cloak|At \+# of each.*\+# Physical.*\+#% Damage Mitigation|full pp $1+$2; full mp $1+$2; full mit $3
+Oni Hunter's Garb|\+#% Damage Mitigation|mit $1
+Titan's Bane|First Ability Cast: Gains \+#%|shatter $1
+Obsidian Shard|First Ability Cast: Gains \+#%|shatter $1
+Dominance|additional \+#% Penetration|attackpen $1
+The Executioner|reduces #% Protections.*up to # times|shred $1 $2
+Avenging Blade|-#% Protections.*up to # times|shred $1 $2
+Void Stone|-#% Magical Protection|aura $1
+Spear of the Magus|take #% increased|mark $1
+Barbed Carver|\(max #\).*Each Stack: \+#%|wounds $2 $1
+Deathbringer|\+#% Critical Strike Damage|crit $1
+Spectral Armor|take -#% Damage from Critical|critcut $1
+Nimble Ring|every # Intelligence: • \+# Attack Damage|intad 100*$2/$1
+Pendulum of the Ages|\+# Strength or \+# Intelligence \(based on highest item stat\) per 10%|adapt $1*10 $2*10
+Shifter's Shield|Over 75% Health: \+# Strength or \+# Intelligence|adapt $1 $2
+Bracer of the Abyss|\+# Attack Damage.*up to # times|rampad $1 $2
+Sharpshooter's Arrow|capping at \+#%|attackpct $1
+Hydra's Lament|\+#% for Melee or \+#% for Ranged|nextpct $1 $2
+Polynomicon|Damage = #% of your Intelligence|next M $1%I
+Bumba's Cudgel|\+# True Damage \(\+# Per Level|next T $1+$2L
+Bumba's Hammer|deals \+# True Damage|next T $1
+The Crusher|Damage = #% of your Strength|ability P $1%S
+Heartseeker|Damage = #% of your Strength|ability P $1%X
+Gladiator's Shield|Damage = \+# \+ #% of your Item|ability P $1+$2%Q
+Soul Reaver|\+#% Target Base Health & \+#% Target Item Health \(\+#% for every # Intelligence.*dealt # times|ability M $1*$5%B+$2*$5%E+$3*$5/$4%R
+Bluestone Pendant|\+# Physical Damage|ability P $1
+Bluestone Brooch|\+# Physical Damage.*= #% of their current|ability P $1+$2%C
+Ancient Signet|\+# \(\+# per Level|once M $1+$2L
+Divine Ruin|Damage = # \+ #% Intelligence|once M $1+$2%I
+Archmage's Gem|= #% of your Intelligence & #% of your Strength|once M 0+$1%I+$2%S
+Sundering Axe|\+# \(\+#% of your Item Protections\) Bonus True|once T $1+$2%Q
+Warrior's Axe|\+# \(\+# per Level\) Bonus True|once T $1+$2L
+Conduit Gem|max #\).*deals # True Damage per Stack \(half|once T $1*$2/2
+Bragi's Harp|\+# \(\+# per Level|attack M $1+$2L
+Golden Blade|Damage = \+# \+ #% of your Item|attack P $1+$2%Q
+Qin's Blade|\+#% Target Base Health & \+#% Target Item Health \(\+#% for every #|attack P $1%B+$2%E+$3/$4%W
+Tyrfing|deal \+# bonus.*by \+# for 4s.*Max # Stacks|rampdmg $1 $2 $3
+Odysseus' Bow|Damage = # \(\+#% Attack Damage|every4 P $1+$2%A
+Arondight|-|
+Avatar's Parashu|-|
+Blinking Abyss|-|
+Brawler's Beat Stick|-|
+Circe's Hexstone|-|
+Dagger of Frenzy|-|
+Daybreak Gavel|-|
+Doom Orb|-|
+Dreamer's Idol|-|
+Draconic Scale|-|
+Eye of Erebus|-|
+Eye of the Storm|-|
+Freya's Tears|-|
+Gluttonous Grimoire|-|
+Helm of Darkness|-|
+Helm of Radiance|-|
+Kinetic Cuirass|-|
+Leviathan's Hide|-|
+Lotus Sickle|-|
+Mystical Mail|-|
+Necronomicon|-|
+Omen Drum|-|
+Rage|-|
+Ragnarok's Wake|-|
+Riptalon|-|
+Runeforged Hammer|-|
+Sanguine Lash|-|
+Silverbranch Bow|-|
+Soul Gem|-|
+Stone of Binding|-|
+Sun Beam Bow|-|
+Sundering Echo|-|
+The Cosmic Horror|-|
+Totem of Death|-|
+Vital Amplifier|-|
+Xibalban Effigy|-|
+Amanita Charm|-|
+Berserker's Shield|-|
+Bancroft's Talon|-|
+Blood-Bound Book|-|
+Alchemist Coat|-|
+Mantle of Discord|-|
+Spirit Robe|-|
+Phoenix Feather|-|
+Lifebinder|-|
+Typhon's Heart|-|
+Shell of Rebuke|-|
