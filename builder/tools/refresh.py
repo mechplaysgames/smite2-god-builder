@@ -1,6 +1,6 @@
 # The whole weekly refresh: new stats in, rebuilt page and a new app update out. Nothing is pushed or published; that is the last step, by hand.
 # Usage: refresh.py <page dir> <repo dir> <work dir>
-import json,os,re,shutil,subprocess,sys,time,urllib.request
+import json,os,re,shutil,subprocess,sys,time,urllib.error,urllib.request
 P,R,W=map(os.path.abspath,sys.argv[1:4]);A=f'{W}/api';T=f'{P}/tools';os.makedirs(A,exist_ok=True)
 B='https://api.smitebrain.com/v1/';ROLES=('solo','jungle','mid','carry','support')
 def get(path,name):
@@ -13,12 +13,22 @@ def get(path,name):
     open(f'{A}/{name}.json','wb').write(b);time.sleep(2.1) # bulk routes allow 30 a minute
 for n in('gods','items','patches'): get(n,n)
 for r in ROLES: get(f'stats/god-details?rank=obsidian&window=30d&role={r}','d_'+r);get(f'recent-builds?rank=obsidian&window=30d&role={r}','rb_'+r)
+# patch by patch win rates for the Patch and Draft tabs. Right after a patch the site answers 503 until they are counted: then none are used, and the tab says so
+for r in('all',)+ROLES:
+    if os.path.exists(f'{A}/p_{r}.json'): os.remove(f'{A}/p_{r}.json')
+try:
+    urllib.request.urlopen(urllib.request.Request(B+'stats/patches?rank=obsidian&limit=1',headers={'User-Agent':'build-page/1.0'}),timeout=90).read()
+except urllib.error.HTTPError as e:
+    if e.code!=503: raise
+    print('patch stats are not ready yet, so the Patch tab will say so')
+else:
+    for r in('all',)+ROLES: get('stats/patches?rank=obsidian&limit=500'+('' if r=='all' else f'&role={r}'),'p_'+r)
 L=lambda f:json.load(open(f));old=L(f'{P}/builds.json')
 run=lambda *a:subprocess.run([sys.executable,'-I',*a],check=True)
 run(f'{T}/build.py',A,f'{T}/raw.json.new');new=L(f'{T}/raw.json.new')
 if len(new)<.85*len(old): raise SystemExit(f'stopped: only {len(new)} builds, was {len(old)}. The site is unchanged.')
 os.replace(f'{T}/raw.json.new',f'{T}/raw.json')
-run(f'{T}/compile.py',A,f'{T}/raw.json',P);run(f'{T}/match.py',A,P)
+os.makedirs(f'{W}/ic',exist_ok=True);run(f'{T}/compile.py',A,f'{T}/raw.json',P);run(f'{T}/match.py',A,P);run(f'{T}/gold.py',A,P,f'{W}/ic');run(f'{T}/lanes.py',A,P)
 gods=[g['name'] for g in L(f'{A}/gods.json')['data']];slug=lambda n:re.sub(r'[^a-z0-9]+','-',n.lower());art=L(f'{P}/art.json')
 need={i['name'] for i in L(f'{P}/items.json')}|{i['up'] for i in L(f'{P}/items.json') if i.get('up')}
 if set(art['gods']['names'])!=set(gods) or set(art['items']['names'])!=need:
@@ -26,6 +36,7 @@ if set(art['gods']['names'])!=set(gods) or set(art['items']['names'])!=need:
     run(f'{T}/art.py',A,P,f'{W}/ic')
 if any(not os.path.exists(f'{P}/cards/{slug(g)}.webp') for g in gods): run(f'{T}/cards.py',A,P,f'{W}/cards')
 if any(not os.path.exists(f'{P}/ab/{slug(g)}.webp') for g in gods): run(f'{T}/abil.py',A,P,f'{W}/abil')
+run(f'{T}/calc.py',A,P);run(f'{T}/versus.py',A,P)
 subprocess.run([sys.executable,f'{T}/pack.py',P],check=True)
 # what changed, for the message to people
 K=lambda b:(b['god'],b['role']);O={K(b):b for b in old};N={K(b):b for b in L(f'{P}/builds.json')};c=[k for k in N if k in O and {x[0] for x in N[k]['core']}!={x[0] for x in O[k]['core']}] # order alone is not counted: near ties flip between runs

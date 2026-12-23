@@ -1,4 +1,4 @@
-# Opens the built page and tries every build, every swap, three random enemy teams per build and every matchup.
+# Opens the built page and tries every build, every swap, three random enemy teams per build, every matchup, a full game of purchases per build and every lane opponent.
 # Usage: check.py <page dir> <screenshot dir>   (CHROME can name the browser to use)
 import functools,http.server,json,os,sys,threading
 from playwright.sync_api import sync_playwright
@@ -34,6 +34,19 @@ for(const b of D.builds)for(let k=0;k<3;k++){const h=S(D.gods[b[0]]+' '+b[2]);aw
   if(rnd(2))one('#foes [data-fed]').click();if(rnd(2)){one('[data-i="1"]').click();one('#have').click()}
   const n=names();if(!ok()||all('#foes [data-fed]').length!==5||n.filter(x=>HE.includes(x)).length>1)bad.push([h,t,n])}
 return bad'''
+GOLD=r'''
+let seed=11;const rnd=k=>(seed=(seed*16807)%2147483647)%k,GP=D.gp,cost=n=>GP.items[n]?.[0]||0,set=v=>{const i=one('#gp-in');i.value=v;i.dispatchEvent(new Event('input'))};
+for(const b of D.builds){const h=S(D.gods[b[0]]+' '+b[2]);await go(h);if(!one('#clear').hidden)one('#clear').click();
+  const all7=names().slice(0,7),want=all7.reduce((s,n)=>s+cost(n),0);let spent=0,bank=0,k=0;
+  for(;k<60&&!/complete\.|^No gold/.test(one('#gp-out').textContent);k++){bank+=rnd(1600)+50;set(bank);const t=one('#gp-out').innerText;if(/undefined|NaN|null|-\d/.test(t)){bad.push([h,'text',t]);break}
+    const g=one('#gp-got');if(!g)continue;const was=bank;g.click();bank=+one('#gp-in').value;if(bank<0||bank>=was){bad.push([h,'gold',was,bank]);break}spent+=was-bank;if(all('#gp i.s').some(i=>i.style.backgroundImage==='none')){bad.push([h,'icon']);break}}
+  if(k>=60||spent!==want)bad.push([h,'spent',spent,want,k]);one('#clear').click();set('')}
+return bad'''
+LANES=r'''
+for(const b of D.builds){const g=D.gods[b[0]],h=S(g+' '+b[2]);await go(h);const m=one('#ln-more');
+  for(const o of D.ln.opp[b[2].toLowerCase()].map(i=>D.gods[i])){if(o===g)continue;m.value=o;m.dispatchEvent(new Event('change'));const x=one('#ln-out'),t=x.innerText;
+    if(!t.startsWith(g+' against '+o)||/undefined|NaN|null|\bfalse\b/.test(t)||x.querySelectorAll('li').length<4||document.documentElement.scrollWidth>390||[...x.querySelectorAll('i.s')].some(i=>i.style.backgroundImage==='none'))bad.push([h,o,t.slice(0,200)])}}
+return bad'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'));err=[]
     def page(w,h,at='',dark=False):
@@ -42,7 +55,7 @@ with sync_playwright() as p:
         g.goto(U+at);g.wait_for_timeout(900);return g
     page(1280,900,'#zeus-mid').screenshot(path=f'{O}/desktop.jpg',type='jpeg',full_page=True)
     m=page(390,844,'#hercules-solo',True);m.screenshot(path=f'{O}/phone.jpg',type='jpeg',full_page=True)
-    bad=m.evaluate('async B=>{'+LIB+BUILDS+'}',B);team=m.evaluate('async()=>{'+LIB+TEAMS+'}');b.close()
+    bad=m.evaluate('async B=>{'+LIB+BUILDS+'}',B);team=m.evaluate('async()=>{'+LIB+TEAMS+'}');buy=m.evaluate('async()=>{'+LIB+GOLD+'}');lane=m.evaluate('async()=>{'+LIB+LANES+'}');b.close()
 srv.shutdown()
-print('page errors',err[:5],'| builds',len(B),'bad',len(bad),bad[:5],'| teams',3*len(B),'bad',len(team),team[:3])
-sys.exit(bool(err or bad or team))
+print('page errors',err[:5],'| builds',len(B),'bad',len(bad),bad[:5],'| teams',3*len(B),'bad',len(team),team[:3],'| gold bad',len(buy),buy[:3],'| lanes bad',len(lane),lane[:3])
+sys.exit(bool(err or bad or team or buy or lane))
