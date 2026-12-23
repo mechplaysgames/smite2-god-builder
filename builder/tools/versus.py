@@ -4,7 +4,7 @@
 #   otherwise 3 characters in base 88 hold games*(games+1)/2+wins, so both numbers are exact.
 # foe: per god, how many win points in 1000 an average opponent gains (+) or loses (-) against it. seen: games in 1000 with it on the enemy team.
 # avg: win % per role. patch: {from,to,start,end,rows:{All,Solo,...:[[god, games before, wins before, games now, wins now, pick % before, pick % now]]}}
-import datetime,json,sys
+import datetime,json,os,sys
 D,P=sys.argv[1:3];J=lambda f:json.load(open(f));MIN=20
 AB=''.join(c for c in map(chr,range(33,126)) if c not in '"\\<&>');AB=AB[:88];assert len(AB)==88
 G=J(f'{P}/art.json')['gods']['names'];ID={g['id']:g['name'] for g in J(f'{D}/gods.json')['data']};AT={i:G.index(n) for i,n in ID.items()}
@@ -20,8 +20,8 @@ for b in J(f'{P}/builds.json'):
         k=AT[m['opponent']];row[k]=enc(m['games'],m['wins']);gain[k]+=m['wins']-m['games']*q;met[k]+=m['games']
     pairs.append(''.join(row))
 day=lambda s:(lambda d:f"{d.day} {d.strftime('%B')}")(datetime.date.fromisoformat(s[:10]))
-name={p['id']:p['id'].replace('ob','') for p in J(f'{D}/patches.json')['data']};rows={}
-for r in('all',*ROLES):
+name={p['id']:p['id'].replace('ob','') for p in J(f'{D}/patches.json')['data']};rows={};o=None
+for r in('all',*ROLES) if os.path.exists(f'{D}/p_all.json') else(): # leave the p_ files out while a new patch has no stats (the API answers 503)
     p=J(f'{D}/p_{r}.json');rows[r.capitalize()]=[[AT[x['god']],x['previous']['games'],x['previous']['wins'],x['current']['games'],x['current']['wins'],round(x['previous']['pickRate']*100,1),round(x['current']['pickRate']*100,1)] for x in p['data']]
     if r=='all': s=p['meta']['scope'];w=s['window'];o=s.get('previousWindow')
 patch={'from':name[o['patch']],'to':name[w['patch']],'start':day(w['startsAt']),'end':day(w['endsAt']),'rows':rows} if o else None # no stats for the last patch yet: the page says so
