@@ -1,6 +1,6 @@
 {
- "version": "1.2.0",
- "notes": "Better buy order, ability order for every god, fresh stats",
+ "version": "1.3.0",
+ "notes": "Draft helper, gold planner, lane plans, damage calculator, your gods and patch changes",
  "minApp": "1.1.0",
  "files": [
   {
@@ -1025,13 +1025,18 @@
   },
   {
    "path": "index.html",
-   "sha256": "e21fb94990883ee67287a8db07e797268adddffe87d134c3cc76fcc63d8de068",
-   "size": 304761
+   "sha256": "948007fe720667c5549507a5dc50bcf8e9c8a349668151d77c0087bb9b4ec392",
+   "size": 489278
   },
   {
    "path": "items.webp",
    "sha256": "9cf095840dc43b4bded935d8134cc079ecdfce96efa3c96838cbcc4811a65054",
    "size": 323116
+  },
+  {
+   "path": "parts.webp",
+   "sha256": "566684cf77a15ca3bce504ec36d10f68d8bd8ee846effd9a51c6dd18bfadb786",
+   "size": 47206
   }
  ]
 }
