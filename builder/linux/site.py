@@ -2,7 +2,7 @@
 import hashlib,json,os,re,shutil,sys
 P,F,O,V,N=sys.argv[1:6];assert re.fullmatch(r'\d+\.\d+\.\d+',V)
 shutil.rmtree(O,ignore_errors=True);os.makedirs(f'{O}/fonts');shutil.copytree(f'{P}/cards',f'{O}/cards');shutil.copytree(f'{P}/ab',f'{O}/ab')
-for f in('gods.webp','items.webp'):shutil.copy(f'{P}/{f}',O)
+for f in('gods.webp','items.webp','parts.webp'):shutil.copy(f'{P}/{f}',O)
 css=''
 for w in(400,600,700):shutil.copy(f'{F}/figtree/package/files/figtree-latin-{w}-normal.woff2',f'{O}/fonts');css+=f'@font-face{{font-family:Figtree;font-weight:{w};src:url(fonts/figtree-latin-{w}-normal.woff2)}}\n'
 shutil.copy(f'{F}/marcellus/package/files/marcellus-latin-400-normal.woff2',f'{O}/fonts');css+='@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin-400-normal.woff2)}\n'

@@ -18,7 +18,7 @@ run=lambda *a:subprocess.run([sys.executable,'-I',*a],check=True)
 run(f'{T}/build.py',A,f'{T}/raw.json.new');new=L(f'{T}/raw.json.new')
 if len(new)<.85*len(old): raise SystemExit(f'stopped: only {len(new)} builds, was {len(old)}. The site is unchanged.')
 os.replace(f'{T}/raw.json.new',f'{T}/raw.json')
-run(f'{T}/compile.py',A,f'{T}/raw.json',P);run(f'{T}/match.py',A,P)
+run(f'{T}/compile.py',A,f'{T}/raw.json',P);run(f'{T}/match.py',A,P);run(f'{T}/gold.py',A,P,f'{W}/ic');run(f'{T}/lanes.py',A,P)
 gods=[g['name'] for g in L(f'{A}/gods.json')['data']];slug=lambda n:re.sub(r'[^a-z0-9]+','-',n.lower());art=L(f'{P}/art.json')
 need={i['name'] for i in L(f'{P}/items.json')}|{i['up'] for i in L(f'{P}/items.json') if i.get('up')}
 if set(art['gods']['names'])!=set(gods) or set(art['items']['names'])!=need:

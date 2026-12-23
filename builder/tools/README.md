@@ -7,11 +7,12 @@ Weekly refresh, or after a patch:
    Without a line the page still works: it uses the item's own description, no kit reasons, or the biggest gain in damage per second.
 3. Open the page and check a few gods.
 4. Commit and push <repo dir>. The Linux app picks it up from main.
-5. Republish index.html and any changed gods.webp, items.webp, cards/ and ab/ files to the web page. It declares the capability sample with images.
+5. Republish index.html and any changed gods.webp, items.webp, parts.webp, cards/ and ab/ files to the web page. It declares the capability sample with images.
 
 What each file does (edit tools/page.html, never index.html):
 - build.py picks each build and its buy order. compile.py adds item details and the dates. match.py makes the Your match rules, matchup reasons and ability order.
 - art.py makes the icon sheets, cards.py the portraits, abil.py the ability icons. They only run when a god or item is added.
+- gold.py writes what each item is built from and parts.webp, the component icons. lanes.py writes the lane plan data: who you can meet in each role, safer starters and the abilities to respect. Neither needs extra stats downloads.
 - pack.py puts the page and its data together. linux/site.py and linux/publish.py turn it into an app update.
 - The buy order counts which of two items sits first in recent inventories. Tested on builds it had not seen, it is right for 81% of pairs.
 - order.txt is an estimate. No public leveling stats were found on 22 December 2026.
