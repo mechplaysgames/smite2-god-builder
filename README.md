@@ -7,7 +7,14 @@ Builds for all 98 Smite 2 gods in every role they're played in, as a Linux app t
 - Starter, relic and six items in buy order, with win rates from ranked Conquest at Obsidian rank and above
 - Which ability to level first, second and last (an estimate, since no public leveling stats were found)
 - Your match: pick the enemy team and the build changes to answer it, with the reason for each change
-- Why each god struggles or does well in each matchup
+- What to buy now: type in your gold and it lists the items and components to buy
+- Lane plan: how to play against one opponent, what to buy and which abilities to respect
+- Damage calculator: whether your combo kills a god through their protections
+- Draft: the strongest picks for your role against the enemy team, and who is worth banning
+- My gods: your own pool, and a backup pick
+- Patch: which gods win and get picked more or less since the last patch
+
+Leveling, lane advice, win chances and damage are estimates. The page says so where they appear.
 
 ## Install
 
