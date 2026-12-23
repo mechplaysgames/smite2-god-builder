@@ -27,4 +27,6 @@ for k in('draft.css','draft.html','draft.js'): assert h.count('{{'+k+'}}')==1,k;
 for k,v in J('scope.json').items(): assert '{{'+k+'}}' in h,k;h=h.replace('{{'+k+'}}',v)
 for k,v in(('{{DATA}}',data),('{{VERSUS}}',open(f'{P}/versus.json').read()),('{{TINY_GODS}}',tiny('gods.webp',10,28)),('{{TINY_ITEMS}}',tiny('items.webp',12,28)),('{{TINY_CARDS}}',uri(cards,45))):
     assert h.count(k)==1,k;h=h.replace(k,v)
+for k,v in(('{{CALC_CSS}}',open(f'{P}/tools/calc.css').read()),('{{CALC_JS}}',open(f'{P}/tools/calc.js').read()),('{{CALC}}',open(f'{P}/calc.json').read().replace('<','\\u003c'))):
+    assert h.count(k)==1,k;h=h.replace(k,v)
 open(f'{P}/index.html','w').write(h);print('index.html',len(h)//1000,'KB, data',len(data)//1000,'KB')
