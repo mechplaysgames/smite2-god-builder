@@ -131,3 +131,6 @@ Toxic Blade|Your attacks cut enemy healing by 40% and slow their attack speed.
 Mantle of Discord|Protections against everything. When you drop below 40% health it stuns enemies next to you and buys you time to get out.
 Sanguine Lash|Slowly drains the health of enemies who stay close, and more so if you have lifesteal. Good for long fights up close.
 Xibalban Effigy|Use it to halve the damage you take for 4 seconds. That damage comes back afterwards, but it can't kill you.
+Bloodforge|Strength and lifesteal, with a shield you can use in a fight. You heal more while the shield holds.
+Dwarven Plate|Protections against both damage types. Use it to switch which type it protects you from more.
+Glorious Pridwen|Use it for a shield that grows with your protections. It damages enemies around you when it starts and again when it ends.

@@ -1,6 +1,6 @@
 {
- "version": "1.3.0",
- "notes": "Draft helper, gold planner, lane plans, damage calculator, your gods and patch changes",
+ "version": "1.3.1",
+ "notes": "Fresh stats up to 25 December 2026",
  "minApp": "1.1.0",
  "files": [
   {
@@ -1020,18 +1020,18 @@
   },
   {
    "path": "gods.webp",
-   "sha256": "883bdee959cc3011fa1715bc235fbba4b902a019978d358d891a5b2ae85668a2",
-   "size": 248334
+   "sha256": "ef62a19392ec951050c86205d56262b7c99bc79a78d315396ec05bc3c70be711",
+   "size": 242566
   },
   {
    "path": "index.html",
-   "sha256": "948007fe720667c5549507a5dc50bcf8e9c8a349668151d77c0087bb9b4ec392",
-   "size": 489278
+   "sha256": "6aa2a7f234a493614dc2ccd0777cd1a4f680584b11d8a53291e4386d48e4c92d",
+   "size": 489286
   },
   {
    "path": "items.webp",
-   "sha256": "9cf095840dc43b4bded935d8134cc079ecdfce96efa3c96838cbcc4811a65054",
-   "size": 323116
+   "sha256": "52689141beedfda75b6c15887313ba2a5ad7fe590de7714971ad69d55d80a6d2",
+   "size": 320074
   },
   {
    "path": "parts.webp",

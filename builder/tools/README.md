@@ -1,5 +1,6 @@
 Weekly refresh, or after a patch:
 1. python3 -I tools/refresh.py <page dir> <repo dir> <work dir>
+   Takes about 80 seconds, or 5 minutes when an item is new, so run it in the background. Before running it again, put back the repository's json files and update/ folder, or the list of changes comes out empty.
    It downloads the stats, rebuilds everything, prints what changed and puts the next app update in <repo dir>/update.
    VERSION=1.3.0 and NOTES="What's new" set the version and message by hand. Otherwise the version goes up by 0.0.1.
 2. Act on any "needs a line in ..." message, then run it again:
